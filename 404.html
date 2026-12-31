@@ -17,6 +17,29 @@ p{margin:0 0 12px}
 .small{color:var(--soft);margin-bottom:26px}
 .go{display:inline-block;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:8px}
 .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#factbox{background:var(--tint);border-left:6px solid var(--accent);border-radius:4px 10px 10px 4px;padding:20px 22px;margin:0 0 18px}
+#fact{font-size:23px;line-height:1.4;font-weight:600;margin:0 0 10px;text-wrap:pretty}
+#factno{color:var(--soft);font-size:15px;margin:0}
+body{--r:var(--soft);--ro:var(--bg)}
+.rare{--r:var(--accent);--ro:var(--on)}.epic{--r:#7a55c7;--ro:#fff}.legendary{--r:#f2d98b;--ro:#1d1238}.seasonal{--r:#c2453f;--ro:#fff}
+#tags{display:flex;gap:10px;align-items:center;margin:0 0 14px;min-height:30px}
+#badge{background:var(--r);color:var(--ro);font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px}
+#badge:empty{display:none}
+#fresh{color:var(--ink);font-size:14px;font-weight:700}
+#nomail{margin:20px 0 0;color:var(--soft)}#mailto{color:var(--ink);user-select:all;font-weight:600}
+body.legendary{background:radial-gradient(circle at 50% 30%,#3a2566,#1d1238 70%);--ink:#f6efdc;--soft:#c9b8e8;--accent:#f2d98b;--on:#1d1238;--water:#5a4390;--bg:#1d1238;--tint:#1d1238}
+.legendary #scene{box-shadow:0 0 0 3px #f2d98b,0 0 46px #f2d98b88}
+@media (prefers-reduced-motion:no-preference){.legendary #scene{animation:glow 1.8s ease-in-out infinite alternate}}
+@keyframes glow{to{box-shadow:0 0 0 3px #f2d98b,0 0 90px #f2d98bcc}}
+#count{margin:0 0 10px;font-weight:600}
+#dots{list-style:none;display:grid;grid-template-columns:repeat(8,34px);gap:7px;margin:0 0 28px;padding:0}
+#dots li{width:34px;height:34px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--soft);border:2px dashed var(--water)}
+#dots button{all:unset;width:100%;height:100%;display:grid;place-items:center;border-radius:50%;cursor:pointer}#dots button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#dots li.on{background:var(--r);border:2px solid var(--r);color:var(--ro)}
+#dots li{--r:var(--soft);--ro:var(--bg)}#dots .seasonal{--r:#c2453f;--ro:#fff}#dots .rare{--r:var(--accent);--ro:var(--on)}#dots .epic{--r:#7a55c7;--ro:#fff}#dots .legendary{--r:#f2d98b;--ro:#1d1238}
+.legendary #dots .rare{--r:#2f9fb0;--ro:#fff}
+#dots li.legendary:not(.on){border-color:#c99a35}
+#dots li.here{outline:2px solid var(--ink);outline-offset:2px}
 .acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 button{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -29,57 +52,26 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </head>
 <body>
 <main>
-<svg id="scene" viewBox="0 0 640 280" role="img" aria-label="Page not found">
- <g id="row" hidden>
-  <g id="buoy">
-    <path d="M540 196V108" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-    <path d="M540 106h66l-12 18 12 18h-66z" fill="var(--accent)"/>
-    <text x="568" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="var(--on)" font-family="system-ui,sans-serif">404</text>
-    <path d="M518 194h44l-8 26h-28z" fill="var(--ink)"/>
-  </g>
-  <g id="boat">
-    <path class="body" id="legs"/>
-    <path class="body" id="torso"/>
-    <circle id="head" r="11" fill="var(--ink)"/>
-    <path d="M70 188Q235 180 420 186Q330 212 235 212Q140 210 70 188z" fill="var(--accent)"/>
-    <path class="body" id="arm" style="stroke-width:5"/>
-    <path class="oar" id="oar"/>
-    <path id="blade" d="M-6 0h12l3 24h-18z" fill="var(--ink)"/>
-  </g>
-  <path id="w1" fill="var(--water)" opacity=".75"/>
-  <path id="w2" fill="var(--water)"/>
- </g>
- <g id="cook" hidden>
-  <path d="M430 34h180" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-  <g id="ticket"><path d="M490 34h64v84l-8-7-8 7-8-7-8 7-8-7-8 7-8-7-8 7z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-  <text x="522" y="70" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="system-ui,sans-serif">404</text><path d="M504 84h36M504 95h24" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/></g>
-  <path class="body" id="ctorso"/><circle id="chead" r="12" fill="var(--ink)"/>
-  <g id="hat"><path d="M-12 0v-10a10 10 0 0 1 3-19 12 12 0 0 1 18 0 10 10 0 0 1 3 19v10z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></g>
-  <g id="food"></g>
-  <g id="pan"><path d="M-62 -4H-6" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M-6 -8H106L96 14Q94 18 88 18H12Q6 18 4 14z" fill="var(--ink)"/></g>
-  <path class="body" id="carm" style="stroke-width:6;stroke:var(--accent)"/>
-  <path d="M0 226h640v54H0z" fill="var(--water)"/><path d="M0 226h640" stroke="var(--accent)" stroke-width="5"/>
-  <path d="M300 222h110" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
- </g>
- <g id="tango" hidden>
-  <path d="M0 28Q160 74 320 40T640 30" stroke="var(--soft)" stroke-width="2" fill="none"/>
-  <g fill="var(--accent)"><circle cx="70" cy="53" r="6"/><circle cx="160" cy="62" r="6"/><circle cx="250" cy="57" r="6"/><circle cx="340" cy="43" r="6"/><circle cx="430" cy="29" r="6"/><circle cx="520" cy="27" r="6"/><circle cx="600" cy="33" r="6"/></g>
-  <path d="M0 242h640v38H0z" fill="var(--water)"/><ellipse id="spot" cy="256" rx="110" ry="12" fill="var(--tint)"/>
-  <path class="body ghost" id="p1"/><path class="body ghost" id="p2"/><path class="body ghost" id="ptorso"/><path class="body ghost" id="parm" style="stroke-width:4"/><circle id="phead" r="11" class="ghost" fill="none"/>
-  <text id="ptext" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="system-ui,sans-serif">404</text>
-  <path class="body" id="l1"/><path class="body" id="l2"/><path class="body" id="ltorso"/><circle id="lhead" r="11" fill="var(--ink)"/>
-  <path id="lhat" d="M-17 0h34M-10 -2v-9h20v9" stroke="var(--accent)" stroke-width="5" fill="var(--accent)" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="body" id="larm" style="stroke-width:5"/>
- </g>
-</svg>
+<svg id="scene" viewBox="0 0 640 280" role="img" aria-label="Page not found"></svg>
+<p id="tags"><span id="badge"></span><span id="fresh" hidden>New!</span></p>
 <h1 id="title">Page not found</h1>
 <p id="text">This page does not exist.</p>
+<div id="factbox" hidden><p id="fact" aria-live="polite"></p><p id="factno"></p></div>
 <p class="small">Error 404, page not found</p>
-<div class="acts"><a class="go" id="go" href="/">Go to the home page</a><button id="next" type="button" hidden>Show another one</button></div>
+<div id="hunt"><p id="count" aria-live="polite"></p><ol id="dots" aria-label="Your collection"></ol></div>
+<div class="acts"><a class="go" id="go" href="/">Go to the home page</a><button id="more" type="button" hidden>One more fact</button><button id="tell" type="button" hidden>Tell me you found it</button><button id="next" type="button" hidden>Find another one</button></div>
+<p id="nomail" hidden>Or write to <span id="mailto"></span></p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const wave = (y, a, s) => { let d = "M0 " + y; for (let x = 0; x <= 640; x += 16) d += ` L${x} ${(y + a * Math.sin(x / 38 + s)).toFixed(1)}`; return d + " V280 H0z"; };
+const F = n => +n.toFixed(1);
+const line = (id, ...p) => $(id).setAttribute("d", "M" + p.map(q => q.map(F)).join(" L"));
+const at = (id, x, y, rot = 0, s = 1) => $(id).setAttribute("transform", `translate(${F(x)} ${F(y)}) rotate(${F(rot)}) scale(${s})`);
+const knee = (a, b, l, dir) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, h = Math.sqrt(Math.max(0, l * l - d * d / 4)); return [(a[0] + b[0]) / 2 + dir * h * dy / d, (a[1] + b[1]) / 2 - dir * h * dx / d]; };
+const wave = (y, a, s) => { let d = "M0 " + y; for (let x = 0; x <= 640; x += 16) d += ` L${x} ${F(y + a * Math.sin(x / 38 + s))}`; return d + " V280 H0z"; };
+const T = 'font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle"';
+const ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+
 function drawRow(t) {
   const c = (t / 2600) % 1;                       // one stroke: 40 % drive, 60 % recovery
   const drive = c < .4;
@@ -103,17 +95,6 @@ function drawRow(t) {
   $("buoy").setAttribute("transform", `rotate(${4 * Math.sin(t / 800)} 540 215)`);
   $("w1").setAttribute("d", wave(208, 4, t / 700)); $("w2").setAttribute("d", wave(222, 5, t / 1000 + 2));
 }
-
-// Knee position for a leg from hip a to foot b with two parts of length l; dir says which way the knee bends.
-function knee(a, b, l, dir) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), h = Math.sqrt(Math.max(0, l * l - d * d / 4));
-  return [(a[0] + b[0]) / 2 + dir * h * dy / d, (a[1] + b[1]) / 2 - dir * h * dx / d];
-}
-const line = (id, ...p) => $(id).setAttribute("d", "M" + p.map(q => q.map(n => n.toFixed(1))).join(" L"));
-const at = (id, x, y, rot = 0) => $(id).setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
-
-$("food").innerHTML = [["var(--accent)", 0], ["var(--soft)", 1], ["var(--accent)", 1], ["var(--soft)", 0], ["var(--accent)", 0], ["var(--soft)", 1]]
-  .map(([c, sq]) => sq ? `<rect x="-7" y="-5" width="14" height="10" rx="2" fill="${c}"/>` : `<path d="M-9 4a9 9 0 0 1 18 0z" fill="${c}"/>`).join("");
 function drawCook(t) {
   const c = (t / 2200) % 1;
   const push = Math.exp(-(((c - .2) / .09) ** 2)), dip = Math.exp(-(((c - .76) / .07) ** 2));
@@ -150,30 +131,618 @@ function drawTango(t) {
   $("ptext").setAttribute("x", sp[0] + 44); $("ptext").setAttribute("y", 100);
   $("spot").setAttribute("cx", base + 27);
 }
+const SNAIL = p => `<g id="${p}sn"><path d="M-44 0Q-20 -9 20 -8Q30 -10 32 -24Q34 -34 44 -32Q54 -30 52 -16Q50 0 34 0z" fill="var(--ink)"/><path d="M42 -31l-4 -15M49 -30l5 -14" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="-47" r="3.6" fill="var(--ink)"/><circle cx="54" cy="-45" r="3.6" fill="var(--ink)"/><circle cx="-4" cy="-28" r="25" fill="var(--accent)"/><rect x="-24" y="-38" width="40" height="21" rx="3" fill="var(--bg)"/><text x="-4" y="-22" ${T} font-size="16" fill="var(--ink)">404</text></g>`;
+const RUNNER = p => `<path class="body" id="${p}l1"/><path class="body" id="${p}l2"/><path class="body" id="${p}t"/><path class="body" id="${p}a1" style="stroke-width:5"/><path class="body" id="${p}a2" style="stroke-width:5"/><circle id="${p}h" r="12" fill="var(--ink)"/><path id="${p}b" d="M-12 -3Q0 -7 12 -3M-12 -3l-12 -3M-12 -3l-11 4" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+function runner(p, t, x, y) {                       // x = hip, y = ground
+  const u = (t / 520) % 1, bob = 4 * Math.cos(4 * Math.PI * u), hip = [x, y - 65 + bob], sh = [x + 15, y - 112 + bob];
+  [0, .5].forEach((o, i) => { const k = (u + o) % 1, f = k < .3 ? [28 - 187 * k, 0] : [-28 + 80 * (k - .3), 34 * Math.sin(Math.PI * (k - .3) / .7)], b = [x + f[0], y - f[1]];
+   line(p + "l" + (i + 1), hip, knee(hip, b, 36, 1), b);
+   const s = Math.sin(2 * Math.PI * (u + o)), el = [sh[0] - 6 + 20 * s, sh[1] + 22 - 5 * Math.abs(s)]; line(p + "a" + (i + 1), sh, el, [el[0] + 18, el[1] - 12 + 6 * s]); });
+  line(p + "t", hip, sh); at(p + "h", sh[0] + 7, sh[1] - 19); at(p + "b", sh[0] + 7, sh[1] - 21); return sh;
+}
+// A simple figure: legs, body, arms, head with a headband.
+const MAN = (p, c = "var(--ink)") => `<g style="--ink:${c}"><path class="body" id="${p}1"/><path class="body" id="${p}2"/><path class="body" id="${p}3"/><path class="body" id="${p}4" style="stroke-width:5"/><path class="body" id="${p}5" style="stroke-width:5"/><circle id="${p}6" r="12" fill="var(--ink)"/></g>`.replace('--ink:var(--ink)', '');
+function man(p, hip, sh, f1, f2, h1, h2) {
+  line(p + 1, hip, knee(hip, f1, 35, 1), f1); line(p + 2, hip, knee(hip, f2, 35, 1), f2); line(p + 3, hip, sh);
+  line(p + 4, sh, knee(sh, h1, 21, -1), h1); line(p + 5, sh, knee(sh, h2, 21, 1), h2); const d = Math.hypot(sh[0] - hip[0], sh[1] - hip[1]) || 1; at(p + 6, sh[0] + 20 * (sh[0] - hip[0]) / d + 2, sh[1] + 20 * (sh[1] - hip[1]) / d);
+}
+const COOK = p => `<path class="body" id="${p}ct"/><circle id="${p}ch" r="12" fill="var(--ink)"/><g id="${p}cc"><path d="M-12 0v-10a10 10 0 0 1 3 -19 12 12 0 0 1 18 0 10 10 0 0 1 3 19v10z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></g>`;
+function cook(p, x, y, lean = 0, hatless = 0, ground = 240) {   // x, y = shoulder; returns it
+  if (ground === 240) line(p + "ct", [x - 6, ground], [x, y]); else line(p + "ct", [x - 14, ground], [x - 4, ground - 46], [x + 6, ground], [x - 4, ground - 46], [x, y]);
+  $(p + "ch").setAttribute("cx", x + 3); $(p + "ch").setAttribute("cy", y - 23); at(p + "cc", x + 2, y - 32, -4 + lean); $(p + "cc").setAttribute("opacity", hatless ? 0 : 1); return [x, y];
+}
 const scenes = {
-  row: { draw: drawRow, still: 100, title: "You rowed past the last page", text: "Rowers sit with their back to where they are going. Sometimes they end up on a page that does not exist.", go: "Row back home", alt: "A rower heading for a buoy with the number 404" },
-  cook: { draw: drawCook, still: 900, title: "This page is not on the menu", text: "I looked in the pan, in the oven and at the very back of the fridge. The page you ordered is not there.", go: "Back to the menu", alt: "A cook tossing food in a pan, next to an order for number 404" },
-  tango: { draw: drawTango, still: 900, title: "It takes two to tango", text: "You showed up. The page you asked for did not.", go: "Dance back home", alt: "A tango dancer with an invisible partner called 404" }
+row: { draw: drawRow, still: 100, title: "You rowed past the last page", text: "Rowers sit with their back to where they are going. Sometimes they end up on a page that does not exist.", go: "Row back home", alt: "A rower heading for a buoy with the number 404", svg: `
+  <g id="buoy">
+    <path d="M540 196V108" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M540 106h66l-12 18 12 18h-66z" fill="var(--accent)"/>
+    <text x="568" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="var(--on)" font-family="system-ui,sans-serif">404</text>
+    <path d="M518 194h44l-8 26h-28z" fill="var(--ink)"/>
+  </g>
+  <g id="boat">
+    <path class="body" id="legs"/>
+    <path class="body" id="torso"/>
+    <circle id="head" r="11" fill="var(--ink)"/>
+    <path d="M70 188Q235 180 420 186Q330 212 235 212Q140 210 70 188z" fill="var(--accent)"/>
+    <path class="body" id="arm" style="stroke-width:5"/>
+    <path class="oar" id="oar"/>
+    <path id="blade" d="M-6 0h12l3 24h-18z" fill="var(--ink)"/>
+  </g>
+  <path id="w1" fill="var(--water)" opacity=".75"/>
+  <path id="w2" fill="var(--water)"/>` },
+cook: { draw: drawCook, still: 900, title: "This page is not on the menu", text: "I looked in the pan, in the oven and at the very back of the fridge. The page you ordered is not there.", go: "Back to the menu", alt: "A cook tossing food in a pan, next to an order for number 404", svg: `
+  <path d="M430 34h180" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+  <g id="ticket"><path d="M490 34h64v84l-8-7-8 7-8-7-8 7-8-7-8 7-8-7-8 7z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="522" y="70" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="system-ui,sans-serif">404</text><path d="M504 84h36M504 95h24" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/></g>
+  <path class="body" id="ctorso"/><circle id="chead" r="12" fill="var(--ink)"/>
+  <g id="hat"><path d="M-12 0v-10a10 10 0 0 1 3-19 12 12 0 0 1 18 0 10 10 0 0 1 3 19v10z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></g>
+  <g id="food"></g>
+  <g id="pan"><path d="M-62 -4H-6" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M-6 -8H106L96 14Q94 18 88 18H12Q6 18 4 14z" fill="var(--ink)"/></g>
+  <path class="body" id="carm" style="stroke-width:6;stroke:var(--accent)"/>
+  <path d="M0 226h640v54H0z" fill="var(--water)"/><path d="M0 226h640" stroke="var(--accent)" stroke-width="5"/>
+  <path d="M300 222h110" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`, init() { $("food").innerHTML = [["var(--accent)", 0], ["var(--soft)", 1], ["var(--accent)", 1], ["var(--soft)", 0], ["var(--accent)", 0], ["var(--soft)", 1]]
+  .map(([c, sq]) => sq ? `<rect x="-7" y="-5" width="14" height="10" rx="2" fill="${c}"/>` : `<path d="M-9 4a9 9 0 0 1 18 0z" fill="${c}"/>`).join(""); } },
+dream: { title: "It was only a dream", text: "The page loaded on the first try. Then the alarm went off.", go: "Sleepwalk home", alt: "Someone dreaming of a page that says 200 OK until the alarm clock wakes them up", still: 2600,
+ svg: `<rect width="640" height="280" fill="#1b2a4a"/><path d="M0 246h640v34H0z" fill="#24506a"/><rect x="38" y="30" width="96" height="92" rx="5" fill="#0f1c2e" stroke="#a3b1c6" stroke-width="5"/><path d="M98 48a22 22 0 1 0 18 36a26 26 0 0 1 -18 -36z" fill="#f2d98b"/><path d="M86 30V122M38 76H134" stroke="#a3b1c6" stroke-width="4"/><g id="es" fill="#e8eef6"></g>
+  <path d="M172 250V150M452 250V196" stroke="#8a5a30" stroke-width="12" stroke-linecap="round"/><path d="M172 212H452V232H172z" fill="#8a5a30"/><path d="M178 196H450V214H178z" fill="#e8eef6"/><path d="M184 196Q182 172 206 172H246Q262 174 260 196z" fill="#fff" stroke="#a3b1c6" stroke-width="3"/>
+  <path id="ebody" stroke="#b79bea" stroke-width="17" stroke-linecap="round"/><g id="ehead"><circle r="16" fill="#14233b" stroke="#a3b1c6" stroke-width="2.5"/><path d="M-15 -5Q-12 -30 -36 -24Q-30 -8 -17 2z" fill="#b79bea" stroke="#7a55c7" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-37" cy="-22" r="5.5" fill="#fff"/><path id="eeye" stroke="#e8eef6" stroke-width="2.8" stroke-linecap="round" fill="none"/></g><path id="ebl" fill="#0b7c8c" stroke="#5fcbd8" stroke-width="3" stroke-linejoin="round"/><path id="ebl2" stroke="#5fcbd8" stroke-width="3" fill="none" opacity=".6"/>
+  <g id="ez" ${T} fill="#a3b1c6"></g><g id="ebub"><path d="M-118 8Q-136 -34 -92 -46Q-78 -84 -34 -68Q4 -92 38 -66Q86 -78 98 -40Q138 -24 114 14Q108 54 62 46Q30 72 -8 52Q-52 70 -74 42Q-114 46 -118 8z" fill="#fff"/><g id="epg"><path d="M-36 -42H20L36 -26V40H-36z" fill="#e8f4f5" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/><path d="M20 -42V-26H36" fill="none" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/><text y="-5" ${T} font-size="17" fill="#0b7c8c">200 OK</text><path d="M-13 9q4 -6 8 0M5 9q4 -6 8 0M-10 19Q0 30 10 19" stroke="#14233b" stroke-width="3" fill="none" stroke-linecap="round"/></g><g id="eh" fill="#e58a7b"></g></g><g id="edots" fill="#fff"><circle cx="272" cy="150" r="5"/><circle cx="292" cy="136" r="8"/></g><g id="epop" stroke="#fff" stroke-width="5" stroke-linecap="round"></g>
+  <path d="M506 250V206M590 250V206M494 200H602V212H494z" fill="#8a5a30" stroke="#8a5a30" stroke-width="7" stroke-linejoin="round"/><g id="eal"><path d="M-14 20l-6 9M14 20l6 9" stroke="#e8eef6" stroke-width="5" stroke-linecap="round"/><path d="M-22 -16a10 10 0 0 1 15 -11zM22 -16a10 10 0 0 0 -15 -11z" fill="#c2453f"/><circle r="24" fill="#c2453f" stroke="#e8eef6" stroke-width="3"/><circle r="17.5" fill="#fff"/><text y="4.5" ${T} font-size="13" fill="#14233b">4:04</text></g><g id="erg" stroke="#f2d98b" stroke-width="4" fill="none" stroke-linecap="round"></g>`,
+ draw(t) {
+  const D = 7600, c = t % D, ring = c > 4200 && c < 6600, awake = ease((c - 4650) / 120) * (1 - ease((c - 6900) / 400)), grow = ease((c - 500) / 700) * (c < 4600 ? 1 : 0), br = Math.sin(t / 620);
+  const hx = 222 + 14 * awake, hy = 176 - 34 * awake + .8 * br; at("ehead", hx, hy, -6 * awake); $("ebody").setAttribute("d", `M${F(hx + 4)} ${F(hy + 24)}L252 206`); $("ebody").setAttribute("opacity", F(awake)); $("eeye").setAttribute("d", awake > .5 ? "M-1 -4v5M9 -4v5M1 9h7" : "M-3 -1q3 4 6 0M7 -1q3 4 6 0M4 8h4");
+  const b = 5 * br * (1 - awake); $("ebl").setAttribute("d", `M246 214V${F(198 - 16 * awake)}Q258 ${F(170 - b)} 320 ${F(170 - b)}T420 ${F(184 - b * .4)}Q458 186 456 216V226Q350 236 246 226z`); $("ebl2").setAttribute("d", `M262 ${F(208 - 8 * awake)}Q340 ${F(190 - b)} 446 208`);
+  at("ebub", 400, 84 + 3 * Math.sin(t / 900), 0, F(Math.max(.02, grow))); $("ebub").setAttribute("opacity", grow > .03 ? 1 : 0); $("edots").setAttribute("opacity", grow > .03 ? 1 : 0); at("epg", 0, -6 + 3 * Math.sin(t / 380), 4 * Math.sin(t / 520));
+  $("eh").innerHTML = [0, 1, 2, 3].map(i => { const u = (t / 2200 + i / 4) % 1; return `<path opacity="${F(Math.sin(Math.PI * u))}" transform="translate(${[-78, 72, -62, 84][i]} ${F(30 - 58 * u)}) scale(${F(.7 + .3 * u)})" d="M0 7C-14 -3 -8 -13 0 -6C8 -13 14 -3 0 7z"/>`; }).join("");
+  const p = (c - 4600) / 420; $("epop").innerHTML = p > 0 && p < 1 ? Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, r = 62 + 62 * p; return `<path opacity="${F(1 - p)}" d="M${F(400 + r * 1.35 * Math.cos(a))} ${F(80 + r * .75 * Math.sin(a))}L${F(400 + (r + 18) * 1.35 * Math.cos(a))} ${F(80 + (r + 18) * .75 * Math.sin(a))}"/>`; }).join("") : "";
+  $("ez").innerHTML = c < 4400 ? [0, 1, 2].map(i => { const u = (t / 2700 + i / 3) % 1; return `<text opacity="${F(Math.sin(Math.PI * u))}" x="${F(206 - 26 * u + 5 * Math.sin(t / 300 + i))}" y="${F(142 - 54 * u)}" font-size="${F(14 + 13 * u)}">z</text>`; }).join("") : awake > .5 ? `<text x="292" y="112" font-size="28" fill="#f2d98b">404?</text>` : "";
+  const v = ring ? 1 : 0; at("eal", 548 + v * 3 * Math.sin(t / 17), 170 - v * 5 * Math.abs(Math.sin(t / 60)), v * 9 * Math.sin(t / 21)); $("erg").innerHTML = ring ? [0, 1].map(i => { const u = (t / 420 + i / 2) % 1, r = 30 + 18 * u; return `<path opacity="${F(1 - u)}" d="M${F(548 - r)} ${F(150 - 6 * u)}q${F(-6 - 5 * u)} 14 0 30M${F(548 + r)} ${F(150 - 6 * u)}q${F(6 + 5 * u)} 14 0 30"/>`; }).join("") : "";
+  $("es").innerHTML = [[54, 50], [68, 92], [110, 106], [124, 60], [54, 110]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${F(1.4 + .8 * Math.sin(t / 500 + i * 2))}"/>`).join("");
+ } },
+pizza: { title: "This page is still in the air", text: "The dough went up with the page on it. Only the dough came back.", go: "Back to the menu", alt: "A cook tossing pizza dough until it lands on their head", still: 1300,
+ svg: `<path d="M0 226h640v54H0z" fill="var(--water)"/>${COOK("u")}<path class="body" id="uh1" style="stroke-width:6;stroke:var(--accent)"/><path class="body" id="uh2" style="stroke-width:6;stroke:var(--accent)"/><path id="udough" fill="#f3e2bd" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><g id="ueyes" fill="#14233b"><circle cx="291" cy="112" r="4"/><circle cx="309" cy="112" r="4"/></g>
+  <path d="M0 226h640" stroke="var(--accent)" stroke-width="5"/><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"><path d="M428 208h132v16H428zM436 192h132v16H436zM428 176h132v16H428z" fill="var(--bg)"/></g><text x="494" y="190" ${T} font-size="12" fill="var(--accent)">PIZZA 404</text><text x="502" y="206" ${T} font-size="12" fill="var(--accent)">PIZZA 404</text><text x="494" y="222" ${T} font-size="12" fill="var(--accent)">PIZZA 404</text>
+  <g stroke="var(--ink)" stroke-width="3"><circle cx="96" cy="208" r="15" fill="#e58a7b"/><circle cx="128" cy="210" r="13" fill="#e58a7b"/><path d="M156 222v-40h10v-14h12v14h10v40z" fill="#8fbf8a" stroke-linejoin="round"/></g><path d="M96 193q-2 -7 4 -9M128 197q-1 -6 4 -8" stroke="#5a9a63" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+ draw(t) {
+  const D = 6400, c = t % D, L = 1300, n = Math.floor(c / L), k = (c % L) / L, lands = c > 3 * L + 620, u = Math.max(0, Math.min(1, (k - .16) / .68)), fly = 4 * u * (1 - u);
+  const r = 44 + 13 * Math.min(3, n + (n < 4 ? k : 0)), sh = cook("u", 300, 150, 0, lands ? 1 : 0); let cy = 84 - 58 * fly;
+  if (n >= 3) { const w = Math.min(1, (c - 3 * L) / 620); cy = 84 - 60 * Math.sin(Math.PI * Math.min(.5, w * .5)) ; if (w > .5) cy = 24 + 64 * ((w - .5) * 2) ** 2; }
+  const y = Math.max(14, cy), low = lands ? 196 : y + 10 + 8 * (1 - fly), up = lands ? 1 : 1 - .55 * fly, lift = lands ? 158 + 4 * Math.sin(t / 110) : Math.max(76, y + 22);
+  line("uh1", sh, [sh[0] - 30, (sh[1] + lift) / 2 + 8], [sh[0] - 40 * (lands ? 1.2 : up), lift]); line("uh2", sh, [sh[0] + 30, (sh[1] + lift) / 2 + 8], [sh[0] + 40 * (lands ? 1.2 : up), lift]);
+  if (lands) { const s = 3 * Math.sin(t / 240); $("udough").setAttribute("d", `M252 ${F(142 + s)}Q256 78 300 76Q344 78 348 ${F(142 - s)}Q340 156 330 ${F(140 + s)}Q320 126 310 144Q300 156 290 ${F(142 - s)}Q280 128 270 146Q260 154 252 ${F(142 + s)}z`); }
+  else { const tilt = 9 * Math.sin(t / 210) * fly, h = 9 + 9 * Math.abs(Math.sin(t / 150)) * fly, p = []; for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * Math.PI, w = 1 + .035 * Math.sin(5 * a + t / 90); p.push(`${F(300 + r * w * Math.cos(a))} ${F(y + h * w * Math.sin(a) + tilt * Math.cos(a))}`); } $("udough").setAttribute("d", "M" + p.join("L") + "z"); }
+  $("ueyes").setAttribute("opacity", lands ? 1 : 0); $("ueyes").setAttribute("transform", `translate(${F(3 * Math.sin(t / 500))} 0)`);
+ } },
+tango: { draw: drawTango, still: 900, title: "It takes two to tango", text: "You showed up. The page you asked for did not.", go: "Dance back home", alt: "A tango dancer with an invisible partner called 404", svg: `
+  <path d="M0 28Q160 74 320 40T640 30" stroke="var(--soft)" stroke-width="2" fill="none"/>
+  <g fill="var(--accent)"><circle cx="70" cy="53" r="6"/><circle cx="160" cy="62" r="6"/><circle cx="250" cy="57" r="6"/><circle cx="340" cy="43" r="6"/><circle cx="430" cy="29" r="6"/><circle cx="520" cy="27" r="6"/><circle cx="600" cy="33" r="6"/></g>
+  <path d="M0 242h640v38H0z" fill="var(--water)"/><ellipse id="spot" cy="256" rx="110" ry="12" fill="var(--tint)"/>
+  <path class="body ghost" id="p1"/><path class="body ghost" id="p2"/><path class="body ghost" id="ptorso"/><path class="body ghost" id="parm" style="stroke-width:4"/><circle id="phead" r="11" class="ghost" fill="none"/>
+  <text id="ptext" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="system-ui,sans-serif">404</text>
+  <path class="body" id="l1"/><path class="body" id="l2"/><path class="body" id="ltorso"/><circle id="lhead" r="11" fill="var(--ink)"/>
+  <path id="lhat" d="M-17 0h34M-10 -2v-9h20v9" stroke="var(--accent)" stroke-width="5" fill="var(--accent)" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="body" id="larm" style="stroke-width:5"/>` },
+facts: { title: "No page here. But did you know?", text: "", go: "Go home smarter", alt: "A snail professor next to a machine that hands out useless knowledge in capsules", still: 3300,
+ svg: (() => { const C = ["#5fcbd8", "#f2d98b", "#b79bea", "#e58a7b", "#0b7c8c"];
+  const balls = [[262, 128], [290, 134], [318, 130], [346, 134], [374, 127], [276, 106], [304, 109], [332, 108], [360, 105], [290, 84], [318, 86], [347, 83]].map(([x, y], i) => `<g class="kb"><circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M${x - 13} ${y}a13 13 0 0 1 26 0z" fill="${C[i % 5]}" stroke="var(--ink)" stroke-width="2" transform="rotate(${i * 47} ${x} ${y})"/></g>`).join("");
+  return `<path d="M0 246h640v34H0z" fill="var(--water)"/><g id="kmach"><path d="M238 52Q318 14 398 52V146H238z" fill="var(--bg)" fill-opacity=".55" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>${balls}<path d="M250 60Q256 48 272 44" stroke="var(--bg)" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <rect x="288" y="14" width="60" height="18" rx="6" fill="var(--ink)"/><path d="M226 146H410L400 250H236z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><rect x="244" y="156" width="148" height="28" rx="5" fill="#14233b"/><text x="318" y="176" ${T} font-size="15" fill="#f2d98b">USELESS FACTS</text><circle cx="270" cy="216" r="19" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><g id="kknob"><rect x="253" y="211" width="34" height="10" rx="5" fill="var(--ink)"/></g><path d="M324 198h52a8 8 0 0 1 8 8v36h-68v-36a8 8 0 0 1 8 -8z" fill="var(--ink)"/></g>
+  <g id="kcap"><g id="klow"><path d="M-17 0a17 17 0 0 0 34 0z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></g><g id="kup"><path d="M-17 0a17 17 0 0 1 34 0z" fill="#f2d98b" stroke="var(--ink)" stroke-width="3"/></g></g>
+  <g id="kbulb"><g id="krays" stroke="#e0b84a" stroke-width="5" stroke-linecap="round"><path d="M0 -44v-14M31 -31l10 -10M-31 -31l-10 -10M44 0h14M-44 0h-14"/></g><path d="M-13 22V14Q-28 4 -26 -10A26 26 0 0 1 26 -10Q28 4 13 14V22z" fill="#f2d98b" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M-11 30h22M-7 38h14" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text y="1" ${T} font-size="26" fill="#14233b">!</text></g>
+  <g id="kprof">${SNAIL("k")}<g id="khat"><path d="M22 -58L46 -68L72 -58L46 -48z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M70 -58v14" stroke="#e0b84a" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="-42" r="3.5" fill="#e0b84a"/></g><circle cx="38" cy="-47" r="7.5" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="54" cy="-45" r="7.5" fill="none" stroke="var(--accent)" stroke-width="2.5"/></g>`; })(),
+ draw(t) {
+  const D = 7000, c = t % D, crank = ease((c - 200) / 900), shake = c > 200 && c < 1200 ? 1 : 0, drop = ease((c - 1150) / 260), roll = ease((c - 1400) / 700), open = ease((c - 2200) / 260), pop = 1 - Math.exp(-Math.max(0, c - 2350) / 190) * Math.cos(Math.max(0, c - 2350) / 95), out = 1 - ease((c - D + 400) / 350);
+  $("kmach").setAttribute("transform", `rotate(${F(shake * 1.2 * Math.sin(t / 28))} 318 250)`); at("kknob", 0, 0); $("kknob").setAttribute("transform", `rotate(${F(360 * crank)} 270 216)`);
+  document.querySelectorAll(".kb").forEach((b, i) => b.setAttribute("transform", `translate(${F(shake * 2.5 * Math.sin(t / 31 + i * 2))} ${F(-shake * 5 * Math.abs(Math.sin(t / 47 + i)))})`));
+  const x = 350 + 130 * roll, y = 206 + 24 * drop + 16 * roll; at("kcap", x, y, 360 * roll); $("kcap").setAttribute("opacity", F(drop * out)); at("kup", -14 * open, -8 * open, -70 * open); at("klow", 0, 0);
+  at("kbulb", 480, 206 - 96 * Math.max(0, Math.min(1.15, c > 2350 ? pop : 0)), 4 * Math.sin(t / 300), F(c > 2350 ? Math.max(.02, pop) : .02)); $("kbulb").setAttribute("opacity", F(c > 2350 ? out : 0)); $("krays").setAttribute("opacity", F(.55 + .45 * Math.sin(t / 160)));
+  at("kprof", 110, 262, 0, 1.25); at("ksn", 0, 0); at("khat", 0, -3 * Math.abs(Math.sin(t / 260)) * (c > 2350 ? 1 : .2));
+ } },
+hoop: { title: "So close", text: "The page was in. Then it changed its mind.", go: "Dribble back home", alt: "A basketball rolling around the rim and falling out again, with 404 on the backboard", still: 3000,
+ svg: `<path d="M0 246h640v34H0z" fill="var(--water)"/><path d="M330 246a150 26 0 0 1 300 0" fill="none" stroke="var(--bg)" stroke-width="4"/><path d="M566 246V98L508 82" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linejoin="round"/><rect x="498" y="18" width="14" height="104" rx="4" fill="var(--ink)"/>
+  <rect x="40" y="22" width="128" height="50" rx="6" fill="var(--ink)"/><g ${T} fill="var(--bg)"><text x="104" y="42" font-size="13">JAN · PAGE</text><text x="104" y="64" font-size="20">40 : 4</text></g>
+  <path d="M452 34L496 24V104L452 98z" fill="var(--bg)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><text transform="translate(474 70) skewY(-3)" ${T} font-size="18" fill="var(--accent)">404</text>
+  <path id="hback" d="M388 112a34 9 0 0 1 68 0" fill="none" stroke="#c2453f" stroke-width="5"/><g id="hball"><circle r="17" fill="#e8934a" stroke="var(--ink)" stroke-width="3"/><path d="M-17 0H17M0 -17V17M-12 -12Q-3 0 -12 12M12 -12Q3 0 12 12" stroke="var(--ink)" stroke-width="2.2" fill="none"/></g>
+  <path id="hnet" fill="none" stroke="var(--soft)" stroke-width="2.6"/><path d="M388 112a34 9 0 0 0 68 0h42" fill="none" stroke="#c2453f" stroke-width="5"/>
+  <path class="body" id="hl1"/><path class="body" id="hl2"/><path class="body" id="ht"/><path class="body" id="ha1" style="stroke-width:5"/><path class="body" id="ha2" style="stroke-width:5"/><g id="hh"><circle r="12" fill="var(--ink)"/><path d="M-12 -4Q0 -8 12 -4" stroke="var(--accent)" stroke-width="4" fill="none"/></g>`,
+ draw(t) {
+  const c = t % 6800, crouch = ease(c / 380) * (1 - ease((c - 420) / 220)), jump = c > 560 && c < 1160 ? Math.sin(Math.PI * (c - 560) / 600) * 26 : 0, sad = ease((c - 4900) / 350) * (1 - ease((c - 6500) / 250)), g = 250 - jump;
+  const hip = [226, g - 64 + 17 * crouch], sh = [229 + 5 * sad, g - 111 + 21 * crouch + 5 * sad];
+  line("hl1", hip, knee(hip, [214, g], 36, 1), [214, g], [224, g]); line("hl2", hip, knee(hip, [240, g], 36, 1), [240, g], [250, g]); line("ht", hip, sh); at("hh", sh[0] + 4 + 5 * sad, sh[1] - 20 + 5 * sad, 22 * sad);
+  let x, y, r = c / 4; const hold = [246, sh[1] - 34 + 26 * crouch];
+  if (c < 800) [x, y] = hold;
+  else if (c < 1750) { const u = (c - 800) / 950, y0 = 78; x = 246 + (404 - 246) * u; y = y0 + (94 - y0) * u - 4 * 62 * u * (1 - u); }
+  else if (c < 4500) { const u = (c - 1750) / 2750, a = Math.PI + 2 * Math.PI * (4.45 * u - 1.2 * u * u * .4), k = 1 - .1 * u; x = 422 + 28 * k * Math.cos(a); y = 95 + 7 * k * Math.sin(a) - 3 * Math.abs(Math.sin(a * 2)) * (1 - u); }
+  else { const e = 1750 + 2750, a = Math.PI + 2 * Math.PI * (4.45 - .48), x0 = 422 + 25 * Math.cos(a), y0 = 95 + 6.3 * Math.sin(a), u = (c - e) / 1000, T1 = .72; x = x0 - 92 * Math.min(u, 2.1) ; y = u < T1 ? y0 - 70 * u + (229 - y0 + 70 * T1) * (u / T1) ** 2 : 229 - 46 * Math.abs(Math.sin((u - T1) * 4.2)) * Math.exp(-(u - T1) * 1.3); }
+  at("hball", x, Math.max(18, y), r);
+  if (c < 800) { line("ha1", sh, knee(sh, [x - 12, y + 12], 27, -1), [x - 12, y + 12]); line("ha2", sh, knee(sh, [x + 8, y + 15], 27, -1), [x + 8, y + 15]); }
+  else { const n = [sh[0] + 13, sh[1] - 38 + 5 * Math.sin(t / 130)], b = [sh[0] + 12, sh[1] - 26], q = [n[0] * (1 - sad) + b[0] * sad, n[1] * (1 - sad) + b[1] * sad]; line("ha1", sh, [sh[0] - 17 * (sad + .3), sh[1] - 12], [q[0] - 22, q[1]]); line("ha2", sh, [sh[0] + 23, sh[1] - 12], [q[0] + 6, q[1]]); }
+  const s = c > 1750 && c < 4500 ? 2 * Math.sin(t / 60) : 0; $("hnet").setAttribute("d", `M390 116L${F(402 + s)} 156M406 120L${F(414 + s)} 158L${F(438 + s)} 120M422 121L${F(402 + s)} 156M438 120L${F(430 + s)} 158L406 120M454 116L${F(442 + s)} 156L422 121M396 138h${F(52 + s)}`);
+ } },
+chute: { title: "This page did not open", text: "Luckily, the parachute did.", go: "Land at home", alt: "A skydiver under an open parachute next to a falling page 404", still: 2100,
+ svg: `<g id="vcl" fill="var(--bg)"></g><g id="vpage"><path d="M-27 -34H14L27 -21V34H-27z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M14 -34V-21H27" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><text y="2" ${T} font-size="20" fill="var(--accent)">404</text><circle cx="-8" cy="13" r="2.6" fill="var(--ink)"/><circle cx="8" cy="13" r="2.6" fill="var(--ink)"/><ellipse cy="23" rx="5" ry="4.5" fill="var(--ink)"/></g><g id="vsp" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"></g>
+  <g id="vj"><path d="M-104 -74L-12 14M-54 -82L-8 14M54 -82L8 14M104 -74L12 14" stroke="var(--soft)" stroke-width="2.5"/><path d="M-108 -72Q-98 -138 0 -142Q98 -138 108 -72Q82 -92 54 -80Q28 -96 0 -84Q-28 -96 -54 -80Q-82 -92 -108 -72z" fill="var(--accent)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M-54 -80Q-50 -128 0 -142Q50 -128 54 -80Q28 -96 0 -84Q-28 -96 -54 -80z" fill="#b79bea" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+   <path class="body" d="M0 18V62"/><path class="body" d="M0 22L-17 30L-14 6M0 22L17 30L14 6" style="stroke-width:5"/><path class="body" id="vleg"/><path d="M-9 24v26" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/><circle cy="2" r="12" fill="var(--ink)"/><path d="M-11 1h22" stroke="#f2d98b" stroke-width="6" stroke-linecap="round"/></g>`,
+ draw(t) {
+  $("vcl").innerHTML = [[60, 0, 1], [330, 90, .8], [520, 200, 1.15], [200, 235, .9], [600, 60, .7], [410, 300, 1]].map(([x, o, s]) => `<path transform="translate(${x} ${F(330 - (t * .045 * s + o) % 400)}) scale(${s})" d="M-44 0a15 15 0 0 1 8 -28a22 22 0 0 1 40 -8a18 18 0 0 1 32 12a13 13 0 0 1 4 24z"/>`).join("");
+  at("vj", 250 + 26 * Math.sin(t / 1500), 160 + 7 * Math.sin(t / 900), 9 * Math.sin(t / 1100)); const k = 7 * Math.sin(t / 320); $("vleg").setAttribute("d", `M0 62L-9 82L${F(-13 + k)} 102M0 62L9 82L${F(13 + k)} 102`);
+  const y = -50 + 400 * ((t / 2600) % 1), x = 480 + 8 * Math.sin(t / 60); at("vpage", x, y, 12 * Math.sin(t / 110)); $("vsp").innerHTML = [-22, 0, 22].map((d, i) => `<path d="M${480 + d} ${F(y - 50 - i % 2 * 9)}v-26"/>`).join("");
+ } },
+genie: { title: "Your wish was not found", text: "You get three wishes. This page is not one of them.", go: "Wish yourself home", alt: "A genie rising from a lamp, saying that zero rows were found for page 404", still: 1700,
+ svg: `<path d="M0 246h640v34H0z" fill="var(--water)"/><g id="gst" fill="#f2d98b"></g><path id="gtail" fill="#b79bea"/><g id="gbody"><path d="M-44 0Q-52 -44 -30 -50Q0 -60 30 -50Q52 -44 44 0Q0 22 -44 0z" fill="#b79bea"/><path d="M-30 -50Q0 -30 30 -50L18 6Q0 14 -18 6z" fill="#7a55c7"/><path d="M-42 -40Q-66 -14 -30 -8Q6 -4 24 -20M42 -40Q66 -14 30 -8Q-6 -4 -24 -20" stroke="#b79bea" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M-42 -40Q-66 -14 -30 -8Q6 -4 24 -20" stroke="#7a55c7" stroke-width="2.5" fill="none" transform="translate(0 9)"/>
+   <g id="ghd"><circle cy="-76" r="23" fill="#b79bea"/><path d="M-25 -82Q-26 -108 0 -112Q26 -108 25 -82Q0 -92 -25 -82z" fill="#f2d98b" stroke="#14233b" stroke-width="2.5" stroke-linejoin="round"/><circle cy="-93" r="5" fill="#0b7c8c"/><path id="gbrow" stroke="#14233b" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="-8" cy="-74" r="2.8" fill="#14233b"/><circle cx="8" cy="-74" r="2.8" fill="#14233b"/><path d="M-7 -62h14" stroke="#14233b" stroke-width="3" stroke-linecap="round"/></g></g>
+  <path d="M146 214Q178 214 190 224Q204 194 248 194Q292 194 304 214Q322 200 330 210Q340 226 312 232Q292 244 262 244L276 252H220L234 244Q196 244 182 232Q168 222 146 220z" fill="#f2d98b" stroke="#b8892f" stroke-width="4" stroke-linejoin="round"/><path d="M226 194q22 -14 44 0" fill="#f2d98b" stroke="#b8892f" stroke-width="4"/><circle cx="248" cy="182" r="5" fill="#b8892f"/>
+  <path d="M366 42H590a9 9 0 0 1 9 9V121a9 9 0 0 1 -9 9H380L350 142L362 122a9 9 0 0 1 -5 -8V51a9 9 0 0 1 9 -9z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="600" font-size="15" fill="var(--ink)"><text id="gq1" x="374" y="69"></text><text id="gq2" x="374" y="91"></text><text id="gq3" x="374" y="115" fill="var(--accent)"></text></g>`,
+ draw(t) {
+  const x = 236 + 7 * Math.sin(t / 900), y = 146 + 6 * Math.sin(t / 700), s = Math.sin(t / 420); at("gbody", x, y, 2 * Math.sin(t / 1000));
+  $("gtail").setAttribute("d", `M${F(x - 40)} ${F(y - 4)}Q${F(x - 34 + 6 * s)} ${F(y + 30)} ${F(206 + 8 * s)} ${F(y + 42)}Q${F(170 - 4 * s)} ${F(y + 58)} 150 216L160 217Q${F(204 + 4 * s)} ${F(y + 66)} ${F(238 + 8 * s)} ${F(y + 46)}Q${F(x + 40)} ${F(y + 30)} ${F(x + 40)} ${F(y - 4)}z`);
+  const c = t % 7000, q = ["SELECT page", "WHERE number = 404;"], n = Math.floor(Math.max(0, c - 300) / 55); $("gq1").textContent = q[0].slice(0, n); $("gq2").textContent = q[1].slice(0, Math.max(0, n - q[0].length)); const done = c > 2500; $("gq3").textContent = done ? "0 rows found." : "";
+  const up = done ? 4 * ease((c - 2500) / 200) : 0; $("gbrow").setAttribute("d", `M-14 ${F(-82 + up * .4)}l10 1M4 ${F(-81 - up)}l10 -1`); $("ghd").setAttribute("transform", `rotate(${F(done ? 7 * Math.sin((c - 2500) / 190) * Math.exp(-(c - 2500) / 1500) : 0)} 0 -60)`);
+  $("gst").innerHTML = Array.from({ length: 9 }, (_, i) => { const u = (t / 2600 + i / 9) % 1, a = 5 * (1 - u); return `<circle opacity="${F(1 - u)}" cx="${F(152 + (i % 3 - 1) * 24 * u + 60 * u * Math.sin(i * 2.4))}" cy="${F(212 - 170 * u)}" r="${F(a)}"/>`; }).join("");
+ } },
+piano: { title: "This page hit the wrong note", text: "A piano has 88 keys. I was looking for number 404.", go: "Play me home", alt: "A pianist at a grand piano while a key with the number 404 jumps out on a spring", still: 3300,
+ svg: `<path d="M0 252h640v28H0z" fill="var(--water)"/><g id="yn" fill="var(--accent)" stroke="var(--accent)"></g>
+  <path d="M292 100Q420 6 566 32L560 46Q430 34 306 116z" fill="var(--ink)"/><path d="M500 44L486 118" stroke="var(--ink)" stroke-width="5"/><path id="yspring" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M286 118H560Q584 118 584 142Q584 164 556 164H286z" fill="var(--ink)"/><path d="M286 150H252V164H286" fill="var(--bg)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M314 164l-5 88M540 164l6 88M420 164v66M406 230h28" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="M330 134h190" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <g id="ykey"><rect x="-17" y="-62" width="34" height="62" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/><text y="-14" ${T} font-size="15" fill="var(--accent)">404</text></g>
+  <rect x="136" y="203" width="64" height="10" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><path d="M146 214v38M190 214v38" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path class="body" d="M168 198L212 200L216 248L228 248"/><path class="body" id="yb"/><path class="body" id="ya1" style="stroke-width:5"/><path class="body" id="ya2" style="stroke-width:5"/><g id="yh"><circle r="13" fill="var(--ink)"/><path id="yhair" d="M-12 -5Q-22 -20 -10 -18Q-4 -28 4 -17" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/></g><path id="ybow" d="M0 0l9 -5v10zM0 0l-9 -5v10z" fill="var(--accent)"/>`,
+ draw(t) {
+  const D = 6400, c = t % D, wrong = c > 2600 && c < 5700, k = (c - 2600) / 1000, pop = c < 2600 ? 0 : (1 - Math.exp(-3 * k) * Math.cos(9 * k)) * (1 - ease((c - 5500) / 300)), play = wrong ? 0 : 1, sway = play * 5 * Math.sin(t / 330) - (wrong ? 9 * Math.min(1, k * 4) : 0);
+  const sh = [170 + sway, 148]; line("yb", [168, 200], sh); at("yh", sh[0] + 4, 124 - (wrong ? 3 : 0), sway * 1.4); at("ybow", sh[0] + 6, 144);
+  const h1 = wrong ? [218, 128] : [258, 146 - 6 * Math.max(0, Math.sin(t / 95))], h2 = wrong ? [226, 140] : [268, 146 - 6 * Math.max(0, Math.sin(t / 95 + 2.4))]; line("ya1", sh, knee(sh, h1, 47, -1), h1); line("ya2", sh, knee(sh, h2, 50, -1), h2);
+  const x = 372 + 10 * pop * Math.sin(t / 260), y = 120 - 24 * pop; at("ykey", x, y, 14 * pop * Math.sin(t / 260)); $("ykey").setAttribute("opacity", pop > .03 ? 1 : 0); $("yspring").setAttribute("opacity", pop > .03 ? 1 : 0);
+  let d = "M372 120"; for (let i = 1; i <= 6; i++) d += `L${F(372 + (x - 372) * i / 6 + (i % 2 ? 11 : -11))} ${F(120 + (y - 120) * i / 6)}`; $("yspring").setAttribute("d", d);
+  $("yn").innerHTML = Array.from({ length: 6 }, (_, i) => { const born = i * 430 + 120, a = (c - born) / 2300; if (a < 0 || a > 1 || born > 2500) return ""; const nx = 262 - 34 * a + 16 * Math.sin(a * 7 + i) - i * 17, ny = 104 - 92 * a; return `<g opacity="${F(Math.min(1, a * 6) * (1 - a))}" transform="translate(${F(nx)} ${F(ny)})"><ellipse rx="7" ry="5" transform="rotate(-20)"/><path d="M6 -2V-26${i % 2 ? "q8 4 9 12" : "h0"}" fill="none" stroke-width="3" stroke-linecap="round"/></g>`; }).join("");
+ } },
+gym: { title: "This page was too heavy to load", text: "I tried 404 kilos. It did not move.", go: "Go home, it is rest day", alt: "Someone failing to lift a barbell labelled 404 while a snail lifts a small dumbbell", still: 2300,
+ svg: `<path d="M0 238h640v42H0z" fill="var(--water)"/><path d="M40 40H150V150H40zM170 40H280V150H170z" fill="var(--bg)" opacity=".6"/><path d="M58 128L128 58M188 128L258 58" stroke="var(--tint)" stroke-width="8"/><path d="M420 60H610M420 104H610" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><g fill="var(--soft)"><path d="M438 40h8v18h-8zM476 40h8v18h-8zM446 46h30v6h-30z"/><path d="M508 42h7v16h-7zM540 42h7v16h-7zM515 47h25v5h-25z"/><path d="M566 44h6v14h-6zM592 44h6v14h-6zM572 48h20v5h-20z"/></g><g fill="var(--accent)"><circle cx="452" cy="90" r="11"/><circle cx="500" cy="87" r="14"/><circle cx="556" cy="84" r="17"/></g>
+  <path class="body" id="ql1"/><path class="body" id="ql2"/><path class="body" id="qt1"/><g id="qhd"><circle r="13" fill="var(--ink)"/><path d="M-13 -4Q0 -9 13 -4" stroke="var(--accent)" stroke-width="5" fill="none"/><path id="qface" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" fill="none"/></g><path id="qbar" stroke="var(--soft)" stroke-width="7" fill="none" stroke-linecap="round"/><path class="body" id="qa1" style="stroke-width:5"/><path class="body" id="qa2" style="stroke-width:5"/>
+  <g stroke="var(--bg)" stroke-width="2"><rect x="86" y="176" width="20" height="80" rx="6" fill="var(--ink)"/><circle cx="118" cy="216" r="40" fill="var(--ink)"/><rect x="334" y="176" width="20" height="80" rx="6" fill="var(--ink)"/><circle cx="322" cy="216" r="40" fill="var(--ink)"/></g><circle cx="118" cy="216" r="29" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="322" cy="216" r="29" fill="none" stroke="var(--accent)" stroke-width="3"/><g ${T} font-size="20" fill="var(--bg)"><text x="118" y="223">404</text><text x="322" y="223">404</text></g><g id="qsw" fill="#5fcbd8"></g>
+  <g id="qsn">${SNAIL("z9")}</g><g id="qdb"><path d="M-14 0h28" stroke="var(--soft)" stroke-width="5"/><rect x="-22" y="-10" width="9" height="20" rx="2.5" fill="#b79bea"/><rect x="13" y="-10" width="9" height="20" rx="2.5" fill="#b79bea"/></g>`,
+ draw(t) {
+  const c = t % 6000, down = ease(c / 500) * (1 - ease((c - 3700) / 500)), pull = ease((c - 700) / 500) * (1 - ease((c - 3500) / 250)), sh = pull * 2.2 * Math.sin(t / 26), tired = ease((c - 4200) / 300) * (1 - ease((c - 5750) / 200)), pant = tired * 2 * Math.sin(t / 120);
+  const g = 252, hip = [220 + sh * .4, 186 + 26 * down - 7 * pull], s = [220 + sh, 138 + 34 * down - 9 * pull + pant]; line("ql1", hip, knee(hip, [198, g], 38, -1), [198, g]); line("ql2", hip, knee(hip, [242, g], 38, 1), [242, g]); line("qt1", hip, s); at("qhd", s[0], s[1] - 23 + 3 * tired, sh);
+  $("qface").setAttribute("d", pull > .5 ? "M-8 -1l5 3l-5 3M8 -1l-5 3l5 3M-5 9q5 -4 10 0" : tired > .5 ? "M-7 2h4M3 2h4M-3 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" : "M-6 1v2M6 1v2M-4 8h8");
+  const up = 13 * pull + sh * .5; $("qbar").setAttribute("d", `M84 216H118Q220 ${F(216 - 2 * up)} 322 216H356`); const by = 216 - up; const L = [[204, by], [198, 192]], R = [[236, by], [242, 192]], m = (a, b, k) => [a[0] * k + b[0] * (1 - k), a[1] * k + b[1] * (1 - k)];
+  const h1 = m(L[0], [s[0] - 6, hip[1] - 4], down), h2 = m(R[0], [s[0] + 6, hip[1] - 4], down); line("qa1", s, knee(s, h1, 26, 1), h1); line("qa2", s, knee(s, h2, 26, -1), h2);
+  $("qsw").innerHTML = pull > .3 || tired > .3 ? [0, 1, 2, 3].map(i => { const u = (t / 620 + i / 4) % 1, d = i % 2 ? 1 : -1; return `<circle opacity="${F(1 - u)}" cx="${F(s[0] + d * (16 + 22 * u))}" cy="${F(s[1] - 28 - 16 * u + 44 * u * u)}" r="3"/>`; }).join("") : "";
+  const l = .5 - .5 * Math.cos(t / 330); at("qsn", 520, 258, 0, 1.15); at("z9sn", 0, 0); at("qdb", 574, 196 - 40 * l, 3 * Math.sin(t / 200));
+ } },
+love: { title: "This page stood me up", text: "I booked a table for two at eight. It is now 4:04.", go: "Go home with the roses", alt: "Someone waiting with roses at a candlelit table while the seat for page 404 stays empty", still: 2400,
+ svg: `<rect width="640" height="280" fill="#3b1838"/><path d="M0 246h640v34H0z" fill="#5a2850"/><circle id="vgl" cx="322" cy="150" r="96" fill="#f2b04a" opacity=".16"/><g id="vhe" fill="#e58a7b"></g><circle cx="86" cy="66" r="29" fill="#f6efdc" stroke="#e58a7b" stroke-width="5"/><path d="M86 66L98 73.5M86 66L94.5 47" stroke="#14233b" stroke-width="4" stroke-linecap="round"/><path id="vsec" stroke="#c2453f" stroke-width="2" stroke-linecap="round"/>
+  <path d="M176 250V150M176 208H232M228 208V250" stroke="#b98551" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M468 250V150M468 208H412M416 208V250" stroke="#b98551" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="vstr" stroke="#f6efdc" stroke-width="2" fill="none"/><g id="vbal"><path d="M0 34C-58 -4 -34 -48 0 -20C34 -48 58 -4 0 34z" fill="#c2453f" stroke="#f6efdc" stroke-width="3" stroke-linejoin="round"/><text y="8" ${T} font-size="20" fill="#fff">404</text></g>
+  <g stroke="#f6efdc" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M196 200L242 202L246 246L258 246"/><path id="vb"/><path id="va1" stroke-width="5"/><path id="va2" stroke-width="5"/></g><g id="vh"><circle r="13" fill="#f6efdc"/><g id="vfa" stroke="#3b1838" stroke-width="2.6" fill="none" stroke-linecap="round"></g></g><path id="vbo" fill="#5fcbd8"/>
+  <path d="M262 180H382L392 214H252z" fill="#f6efdc" stroke="#e58a7b" stroke-width="3" stroke-linejoin="round"/><path d="M322 214V248M298 250H346" stroke="#b98551" stroke-width="8" stroke-linecap="round"/><g id="vca"><rect x="317" y="150" width="10" height="30" fill="#e58a7b"/><path id="vfl" fill="#f2d98b"/></g><g stroke="#cfeef5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M282 180V166M276 180H288M274 148Q274 166 282 166T290 148z"/><path d="M362 180V166M356 180H368M354 148Q354 166 362 166T370 148z"/></g><path d="M275 155Q276 165 282 165T289 155z" fill="#c2453f"/><path d="M355 151Q355 165 362 165T369 151z" fill="#c2453f"/>
+  <g id="vro"></g><g id="vcu" style="--ink:#f6efdc;--bg:#3b1838;--accent:#5fcbd8"><path id="vw1" fill="#fff" stroke="#e58a7b" stroke-width="2"/>${SNAIL("v")}<path d="M56 -40Q84 -20 58 2" stroke="#f2d98b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 -40L58 2" stroke="#f2d98b" stroke-width="1.8"/></g><g id="var"><path d="M0 0H34" stroke="#f2d98b" stroke-width="3.5"/><path d="M44 0C36 -10 28 -3 34 0C28 3 36 10 44 0z" fill="#e58a7b"/><path d="M0 0l-6 -5M0 0l-6 5" stroke="#f2d98b" stroke-width="3"/></g>`,
+ draw(t) {
+  const c = t % 8200, look = ease((c - 3300) / 300) * (1 - ease((c - 5400) / 300)), wilt = ease((c - 1500) / 5200) * (1 - ease((c - 7800) / 350)), sigh = Math.sin(t / 700), sh = [201, 144 + sigh + 5 * wilt];
+  line("vb", [196, 200], sh); at("vh", sh[0] + 3 + 4 * look, 120 + sigh + 7 * wilt, 9 * wilt); $("vfa").innerHTML = `<path d="M1 ${F(-3 + 2 * look)}v2M8 ${F(-3 + 2 * look)}v2"/><path d="M1 ${F(7 - wilt)}q4 ${F(4 - 8 * wilt)} 8 0"/>`; $("vbo").setAttribute("d", `M${F(sh[0] + 2)} ${F(sh[1] + 4)}l9 -5v10zM${F(sh[0] + 2)} ${F(sh[1] + 4)}l-9 -5v10z`);
+  const h1 = [236, 162], w = [226 + 4 * look, 176 - 32 * look]; line("va1", sh, knee(sh, h1, 23, 1), h1); line("va2", sh, knee(sh, w, 23, 1), w);
+  $("vro").innerHTML = [-16, 0, 16].map((a, i) => { const L = 34, q = (a + 14) * Math.PI / 180, x = 236 + L * Math.sin(q), y = 162 - L * Math.cos(q), d = wilt * (16 + i * 4); return `<path d="M236 170Q${F(236 + L * .7 * Math.sin(q))} ${F(166 - L)} ${F(x + d * .5)} ${F(y + d)}" stroke="#8fbf8a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="${F(x + d * .5)}" cy="${F(y + d)}" r="7.5" fill="#c2453f" stroke="#7d2330" stroke-width="2"/><path d="M${F(x + d * .5 - 3)} ${F(y + d)}a3 3 0 1 1 5 2" stroke="#7d2330" stroke-width="1.8" fill="none"/>`; }).join("") + `<path d="M225 156L247 154L240 186H232z" fill="#f2d98b" stroke="#b8892f" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const f = 2 * Math.sin(t / 90); $("vfl").setAttribute("d", `M322 150Q${F(313 + f)} 141 ${F(322 + f)} 126Q${F(332 + f)} 141 322 150z`); $("vgl").setAttribute("r", F(94 + 4 * Math.sin(t / 130)));
+  const bx = 470 + 6 * Math.sin(t / 1000), by = 84 + 4 * Math.sin(t / 760); at("vbal", bx, by, 4 * Math.sin(t / 900)); $("vstr").setAttribute("d", `M${F(bx)} ${F(by + 34)}Q${F(476 - 6 * Math.sin(t / 900))} 136 468 156`);
+  const a = t / 1.1 % 360 * Math.PI / 180; $("vsec").setAttribute("d", `M86 66L${F(86 + 20 * Math.sin(t / 1000 * Math.PI / 5))} ${F(66 - 20 * Math.cos(t / 1000 * Math.PI / 5))}`);
+  const cx = 206 + 12 * Math.sin(t / 1100), cy = 72 + 6 * Math.sin(t / 420), fl = 12 * Math.sin(t / 80); at("vcu", cx, cy, 0, .82); at("vsn", 0, 0); $("vw1").setAttribute("d", `M-10 -46Q-44 ${F(-90 - fl)} -58 ${F(-66 - fl)}Q-56 -46 -10 -38z`);
+  const u = ((c % 2700) - 900) / 900; if (u > 0 && u < 1) { const ax = 258 + 330 * u, ay = 56 - 78 * u + 60 * u * u; at("var", ax, ay, -14 + 24 * u); $("var").setAttribute("opacity", F(u > .8 ? (1 - u) * 5 : 1)); } else { at("var", cx + 36, cy - 16); $("var").setAttribute("opacity", u >= 1 ? 0 : 1); }
+  $("vhe").innerHTML = Array.from({ length: 9 }, (_, i) => { const v = (t / 7000 + i / 9) % 1; return `<path opacity="${F(.55 * Math.sin(Math.PI * v))}" transform="translate(${F((i * 151 + 60) % 620 + 10 * Math.sin(t / 700 + i))} ${F(250 - 240 * v)}) scale(${F(.7 + i % 3 * .3)})" d="M0 8C-16 -4 -9 -15 0 -7C9 -15 16 -4 0 8z"/>`; }).join("");
+ } },
+snow: { title: "This page is frozen", text: "I am trying a hair dryer. Maybe come back in spring.", go: "Go home and warm up", alt: "Someone pointing a hair dryer at a block of ice with page 404 inside", still: 2000,
+ svg: `<rect width="640" height="280" fill="#24506a"/><circle cx="548" cy="58" r="24" fill="#e8eef6"/><path d="M0 214Q130 150 270 206T640 178V280H0z" fill="#3a6f8c"/><path d="M0 246Q200 226 400 244T640 238V280H0z" fill="#e8eef6"/><g id="ws" fill="#fff"></g>
+  <g id="wpg"><path d="M-30 -38H16L30 -24V38H-30z" fill="#fff" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/><path d="M16 -38V-24H30" fill="none" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/><text y="0" ${T} font-size="22" fill="#0b7c8c">404</text><path d="M-11 12h6M5 12h6M-6 26q3 -5 6 0t6 0" stroke="#14233b" stroke-width="3" fill="none" stroke-linecap="round"/></g><path d="M366 112L382 98H494L508 112V240Q508 250 498 250H376Q366 250 366 240z" fill="#bfe9f2" opacity=".6" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M366 112H508M384 130V196M396 130V160" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><g id="wdr" fill="#bfe9f2"></g><ellipse id="wpud" cx="436" cy="254" ry="6" fill="#9fd6e4"/>
+  <g stroke="#14233b" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path d="M200 190L188 220L188 250L200 250M200 190L213 220L215 250L227 250"/><path id="wb"/><path id="wa" stroke-width="6"/></g><path id="wsc" stroke="#e58a7b" stroke-width="9" fill="none" stroke-linecap="round"/><g id="wh"><circle r="13" fill="#14233b"/><path d="M-14 -3a14 14 0 0 1 28 0z" fill="#b79bea"/><circle cy="-19" r="5.5" fill="#fff"/></g><g id="wd"><path d="M-2 6l-4 20" stroke="#14233b" stroke-width="7" stroke-linecap="round"/><path d="M-14 -10H18L28 -6V6L18 10H-14Q-22 0 -14 -10z" fill="#e58a7b" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/></g><g id="wair" stroke="#f2d98b" stroke-width="4" fill="none" stroke-linecap="round"></g>`,
+ draw(t) {
+  const j = 1.6 * Math.sin(t / 34), hd = [274 + j, 150 + 5 * Math.sin(t / 700)], sh = [203, 142]; line("wb", [200, 190], sh); line("wa", sh, [236, 172], [hd[0] - 5, hd[1] + 20]); at("wh", 207, 119, 2 * Math.sin(t / 700)); at("wd", hd[0], hd[1]); $("wsc").setAttribute("d", `M194 137H214M198 140Q${F(180 - 5 * Math.sin(t / 240))} 150 ${F(170 + 5 * Math.sin(t / 240))} ${F(166 + 4 * Math.cos(t / 240))}`);
+  $("wair").innerHTML = [-9, 0, 9].map((d, i) => { const u = (t / 620 + i * .33) % 1; return `<path opacity="${F(Math.sin(Math.PI * u))}" d="M${F(hd[0] + 34 + 30 * u)} ${F(hd[1] + d * (1 + u))}q6 -5 12 0t12 0"/>`; }).join("");
+  at("wpg", 436 + .9 * Math.sin(t / 38), 178, 3); $("wdr").innerHTML = [0, 1, 2].map(i => { const u = (t / 1700 + i / 3) % 1; return `<path opacity="${F(1 - u * .4)}" transform="translate(${[366, 372, 367][i]} ${F(150 + 98 * u * u)})" d="M0 -7q6 9 0 12q-6 -3 0 -12z"/>`; }).join(""); $("wpud").setAttribute("rx", F(66 + 5 * Math.sin(t / 900)));
+  $("ws").innerHTML = Array.from({ length: 46 }, (_, i) => `<circle cx="${F((i * 97.3 + 16 * Math.sin(t / 900 + i)) % 640)}" cy="${F((i * 53.7 + t * (.02 + i % 4 * .007)) % 262)}" r="${1.6 + i % 3 * .9}"/>`).join("");
+ } },
+bloom: { title: "This page has not grown yet", text: "I water it every day. So far, only a 404 came up.", go: "Leaf it and go home", alt: "Someone watering a flower that opens and shows the number 404", still: 4600,
+ svg: `<circle cx="560" cy="58" r="28" fill="#f2d98b"/><path d="M0 240h640v40H0z" fill="#8fbf8a"/><g id="mg" stroke="#5a9a63" stroke-width="4" stroke-linecap="round"></g><path id="mst" stroke="#5a9a63" stroke-width="7" fill="none" stroke-linecap="round"/><g id="mlf" fill="#5a9a63"><path d="M0 0Q22 -22 40 -8Q24 10 0 0z"/><path d="M0 14Q-22 -8 -40 6Q-24 24 0 14z"/></g><g id="mfl"><g id="mpt"></g><circle r="25" fill="#f2d98b" stroke="#b8892f" stroke-width="3"/><text y="7" ${T} font-size="19" fill="#14233b">404</text></g><path d="M372 208H448L438 256H382z" fill="#c96f4a" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M366 198H454V212H366z" fill="#c96f4a" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  <path class="body" d="M206 192L194 222L194 252L206 252M206 192L219 222L221 252L233 252"/><path class="body" id="mb"/><path class="body" id="ma" style="stroke-width:6"/><g id="mh"><circle r="13" fill="var(--ink)"/><path d="M-22 -4Q0 -12 22 -4M-12 -8Q-10 -22 0 -22Q10 -22 12 -8" fill="#f2d98b" stroke="#f2d98b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g><g id="mc"><path d="M-20 -14H16V18H-20z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 10L46 -14M40 -20L52 -8" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M-20 -8Q-40 -6 -34 10Q-30 16 -20 14" fill="none" stroke="var(--ink)" stroke-width="5"/></g><g id="mw" fill="#5fcbd8"></g><g id="mbee"><ellipse cx="-3" cy="-9" rx="6" ry="8" fill="#fff" opacity=".85"/><ellipse cx="6" cy="-9" rx="6" ry="8" fill="#fff" opacity=".85"/><ellipse rx="12" ry="8" fill="#f2d98b" stroke="#14233b" stroke-width="2.5"/><path d="M-3 -7v14M4 -7v14" stroke="#14233b" stroke-width="3.5"/></g>`,
+ draw(t) {
+  const c = t % 8000, pour = ease((c - 300) / 400) * (1 - ease((c - 3000) / 400)), grow = ease((c - 900) / 2400) * (1 - ease((c - 7500) / 450)), open = ease((c - 3300) / 600) * (1 - ease((c - 7300) / 400)), sw = 4 * Math.sin(t / 800) * grow;
+  const top = [410 + sw, 196 - 92 * grow]; $("mst").setAttribute("d", `M410 200Q${F(404 - sw)} ${F(200 - 46 * grow)} ${F(top[0])} ${F(top[1])}`); at("mlf", 407, 196 - 34 * grow, 0, F(.05 + .95 * grow)); at("mfl", top[0], top[1], 5 * Math.sin(t / 800), F(Math.max(.02, open)));
+  $("mpt").innerHTML = Array.from({ length: 9 }, (_, i) => `<ellipse cy="-37" rx="13" ry="22" fill="${i % 2 ? "#b79bea" : "#d5c2f5"}" stroke="#7a55c7" stroke-width="2" transform="rotate(${i * 40})"/>`).join("");
+  const sh = [209 + 3 * pour, 144], hd = [270 + 12 * pour, 158 - 14 * pour]; line("mb", [206, 192], sh); line("ma", sh, [238, 172], [hd[0] - 32, hd[1] + 6]); at("mh", sh[0] + 4, 121, 5 * pour); at("mc", hd[0], hd[1], 26 * pour);
+  $("mw").innerHTML = pour > .5 ? Array.from({ length: 9 }, (_, i) => { const u = (t / 560 + i / 9) % 1; return `<circle cx="${F(hd[0] + 52 + 62 * u + i % 3 * 6)}" cy="${F(hd[1] + 12 - 6 * u + 46 * u * u + i % 2 * 5)}" r="3"/>`; }).join("") : "";
+  at("mbee", 480 + 80 * Math.sin(t / 1300), 92 + 26 * Math.sin(t / 610), 10 * Math.cos(t / 1300)); $("mg").innerHTML = Array.from({ length: 16 }, (_, i) => `<path d="M${22 + i * 41} ${246 + i % 3 * 9}l${F(-5 + 2 * Math.sin(t / 700 + i))} -11m5 11l${F(4 + 2 * Math.sin(t / 700 + i))} -13"/>`).join("");
+ } },
+beach: { title: "This page is on holiday", text: "It left an out-of-office note and a lot of sand.", go: "Go home with a tan", alt: "Page 404 with sunglasses lying in a deckchair on the beach", still: 1500,
+ svg: `<rect width="640" height="280" fill="#cfeef5"/><g id="hs"></g><path id="hw1" fill="#5fcbd8"/><path id="hw2" fill="#8fdde6"/><path d="M0 206Q180 186 340 204T640 192V280H0z" fill="#f3dfae"/><path d="M430 238L486 60" stroke="#14233b" stroke-width="6" stroke-linecap="round"/><g transform="translate(487 58) rotate(17)"><path d="M-112 22Q-84 -44 0 -46Q84 -44 112 22Q74 6 56 22Q28 6 0 22Q-28 6 -56 22Q-74 6 -112 22z" fill="#fff" stroke="#14233b" stroke-width="4" stroke-linejoin="round"/><path d="M-56 22Q-50 -30 0 -46Q50 -30 56 22Q28 6 0 22Q-28 6 -56 22z" fill="#e58a7b" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/></g>
+  <path d="M236 158L330 230M246 246L330 214H408" stroke="#14233b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 216V248M318 232L300 250" stroke="#14233b" stroke-width="7" stroke-linecap="round"/><path d="M240 160Q270 208 328 212H402" stroke="#0b7c8c" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <g id="hp"><path d="M-34 -44H20L34 -30V44H-34z" fill="#fff" stroke="#14233b" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 -44V-30H34" fill="none" stroke="#14233b" stroke-width="3.5" stroke-linejoin="round"/><path d="M-26 -14H26" stroke="#14233b" stroke-width="3.5"/><path d="M-23 -14h19q0 14 -10 14t-9 -14zM4 -14h19q0 14 -10 14t-9 -14z" fill="#14233b"/><path d="M-9 10Q0 18 10 9" stroke="#14233b" stroke-width="3" fill="none" stroke-linecap="round"/><text y="36" ${T} font-size="20" fill="#0b7c8c">404</text></g><path id="hleg" stroke="#14233b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="harm" stroke="#14233b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g id="hdr"><path d="M-10 -14H10L7 14H-7z" fill="#f2b04a" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/><path d="M2 -12L9 -28" stroke="#e58a7b" stroke-width="4" stroke-linecap="round"/><circle cx="-10" cy="-14" r="6" fill="#8fbf8a" stroke="#14233b" stroke-width="2"/></g>
+  <g><path d="M96 262V212" stroke="#8a5a30" stroke-width="8"/><rect x="38" y="172" width="118" height="46" rx="4" fill="#d9a873" stroke="#14233b" stroke-width="3"/><text x="97" y="191" ${T} font-size="14" fill="#14233b">OUT OF OFFICE</text><text x="97" y="209" ${T} font-size="13" fill="#14233b">back: never</text></g><g id="hc"><ellipse rx="15" ry="10" fill="#c2453f" stroke="#14233b" stroke-width="2.5"/><path d="M-13 6l-9 7M-8 9l-5 8M13 6l9 7M8 9l5 8M-13 -5l-10 -8M13 -5l10 -8" stroke="#14233b" stroke-width="3" stroke-linecap="round"/><circle cx="-24" cy="-15" r="6" fill="#c2453f" stroke="#14233b" stroke-width="2.5"/><circle cx="24" cy="-15" r="6" fill="#c2453f" stroke="#14233b" stroke-width="2.5"/><circle cx="-4" cy="-11" r="2.6" fill="#14233b"/><circle cx="4" cy="-11" r="2.6" fill="#14233b"/></g>`,
+ draw(t) {
+  $("hs").innerHTML = `<circle cx="82" cy="64" r="30" fill="#f2d98b"/>` + Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5 + t / 3200, r = 40 + 3 * Math.sin(t / 300 + i); return `<path d="M${F(82 + r * Math.cos(a))} ${F(64 + r * Math.sin(a))}L${F(82 + (r + 13) * Math.cos(a))} ${F(64 + (r + 13) * Math.sin(a))}" stroke="#f2d98b" stroke-width="5" stroke-linecap="round"/>`; }).join("");
+  $("hw1").setAttribute("d", wave(150, 4, t / 800)); $("hw2").setAttribute("d", wave(176, 4, t / 1100 + 2));
+  at("hp", 292, 164, -34 + 1.2 * Math.sin(t / 900)); const k = 5 * Math.sin(t / 420); $("hleg").setAttribute("d", `M326 194L362 204L398 ${F(196 + k * .3)}l5 -11M322 200L354 ${F(178 + k)}L392 ${F(206)}l7 -9`);
+  const sip = ease(Math.sin(t / 1500) * 1.6), d = [336 - 18 * sip, 128 + 8 * (1 - sip)]; at("hdr", d[0], d[1], -14 * sip); $("harm").setAttribute("d", `M312 172L342 164L${F(d[0] + 4)} ${F(d[1] + 14)}`); at("hc", 500 + 70 * Math.sin(t / 2100), 246 + 1.5 * Math.abs(Math.sin(t / 70)), 4 * Math.sin(t / 110));
+ } },
+leaves: { title: "This page is under the leaves", text: "I had just raked them all up. Then the wind came.", go: "Leave for home", alt: "Someone raking leaves while the wind blows them away again, with page 404 sticking out", still: 2500,
+ svg: `<path d="M0 238h640v42H0z" fill="var(--water)"/><path d="M96 240Q104 170 92 96M96 160L58 122M96 140L132 98" stroke="#8a5a30" stroke-width="15" fill="none" stroke-linecap="round"/><g fill="#d98a3d"><circle cx="50" cy="96" r="32"/><circle cx="94" cy="66" r="40"/><circle cx="140" cy="88" r="32"/></g><g fill="#e8b04a"><circle cx="72" cy="104" r="22"/><circle cx="118" cy="60" r="22"/></g>
+  <g id="npg"><path d="M-26 -36H12L26 -22V36H-26z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M12 -36V-22H26" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><text y="0" ${T} font-size="20" fill="var(--accent)">404</text></g><g id="nl"></g><path class="body" d="M280 192L268 222L268 252L256 252M280 192L293 222L295 252L283 252"/><path class="body" id="nb"/><path id="nr" stroke="#8a5a30" stroke-width="6" stroke-linecap="round"/><path id="nr2" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/><path class="body" id="na1" style="stroke-width:5"/><path class="body" id="na2" style="stroke-width:5"/><path id="nsc" stroke="var(--accent)" stroke-width="8" fill="none" stroke-linecap="round"/><circle id="nh" r="13" fill="var(--ink)"/><g id="nw" stroke="var(--soft)" stroke-width="4" fill="none" stroke-linecap="round"></g>`,
+ draw(t) {
+  const D = 8000, c = t % D, gust = ease((c - 4000) / 300) * (1 - ease((c - 6300) / 500)), rake = c < 3900 ? Math.sin(t / 260) : 0, sh = [276 + 4 * rake - 5 * gust, 144]; line("nb", [280, 192], sh); at("nh", sh[0] - 2, 121);
+  const e = [388 + 26 * rake, 250], hd = [306 + 8 * rake, 160 - 6 * gust]; line("nr", [hd[0] - 24, hd[1] - 26], e); $("nr2").setAttribute("d", `M${F(e[0] - 11)} ${F(e[1] - 3)}h24M${F(e[0] - 11)} ${F(e[1] - 3)}v9M${F(e[0] + 1)} ${F(e[1] - 3)}v9M${F(e[0] + 13)} ${F(e[1] - 3)}v9`); line("na1", sh, [288, 170], hd); line("na2", sh, [298, 156], [hd[0] - 12, hd[1] - 13]);
+  $("nsc").setAttribute("d", `M264 138H288M286 140Q${F(302 + 10 * gust)} ${F(150 - 10 * gust + 3 * Math.sin(t / 90))} ${F(300 + 34 * gust)} ${F(170 - 34 * gust + 4 * Math.sin(t / 90 + 1))}`);
+  const back = ease((c - 6900) / 900); at("npg", 484, 232 - 12 * gust * (1 - back), 8 + 5 * gust * Math.sin(t / 60)); const C = ["#d98a3d", "#e8b04a", "#c2453f", "#b0702c"];
+  $("nl").innerHTML = Array.from({ length: 46 }, (_, i) => { const row = Math.floor(i / 12), hx = 484 + ((i % 12) - 5.5) * (15 - row * 2.6) + (i * 7 % 9 - 4), hy = 254 - row * 13 - (i * 5 % 7), k = Math.max(0, (c - 4100 - i * 23) / 1700), away = c > 4100 ? k : 0; let x = hx, y = hy, a = i * 47; if (away > 0) { x = hx + 330 * away * away + 40 * away; y = hy - 120 * Math.sin(Math.min(1, away) * 2) - 20 * Math.sin(away * 9 + i); a += away * 520; } if (back > 0) { const b = Math.max(0, Math.min(1, back * 1.6 - i * .013)); x = hx; y = -20 + (hy + 20) * b * b; a = i * 47 + 300 * (1 - b); } return x > 670 ? "" : `<path transform="translate(${F(x)} ${F(y)}) rotate(${F(a)})" d="M-11 0Q0 -11 11 0Q0 11 -11 0zM-11 0H14" fill="${C[i % 4]}" stroke="${C[(i + 3) % 4]}" stroke-width="1.5"/>`; }).join("");
+  $("nw").innerHTML = gust > .1 ? [0, 1, 2].map(i => { const x = (t * .55 + i * 240) % 760 - 90; return `<path opacity="${F(gust * .8)}" d="M${F(x)} ${[60, 110, 176][i]}h70q16 0 16 -10t-13 -8"/>`; }).join("") : "";
+ } },
+podium: { title: "Did not finish", text: "I crossed the line after 21 kilometres. This page is still out there somewhere.", go: "Jog back home", alt: "A runner celebrating on a podium while a snail with the number 404 is still on its way", still: 6500,
+ svg: `<path d="M150 20V246M490 20V246" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><rect x="146" y="8" width="348" height="34" rx="5" fill="var(--ink)"/><text x="320" y="33" ${T} font-size="22" letter-spacing="5" fill="var(--bg)">FINISH</text><g id="pconf"></g><path d="M0 240h640v40H0z" fill="var(--water)"/>
+  <rect x="268" y="200" width="104" height="46" fill="var(--accent)"/><rect x="180" y="214" width="88" height="32" fill="var(--ink)"/><rect x="372" y="222" width="88" height="24" fill="var(--ink)"/><g ${T} font-size="22"><text x="320" y="231" fill="var(--on)">1</text><text x="224" y="237" font-size="18" fill="var(--bg)">2</text><text x="416" y="240" font-size="17" fill="var(--bg)">3</text></g>
+  <path d="M218 212v-30" stroke="var(--ink)" stroke-width="4"/><rect x="170" y="134" width="96" height="50" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><g ${T}><text x="218" y="156" font-size="18" fill="var(--accent)">404</text><text x="218" y="174" font-size="12" fill="var(--soft)">not here yet</text></g>
+  ${RUNNER("p")}<path id="prib" stroke="#b79bea" stroke-width="4" fill="none"/><circle id="pmed" r="8" fill="#f2d98b" stroke="var(--ink)" stroke-width="2"/>${SNAIL("p")}`,
+ draw(t) {
+  const u = (t / 900) % 1, j = Math.max(0, Math.sin(2 * Math.PI * u)) * 13, sq = Math.max(0, -Math.sin(2 * Math.PI * u)) * 5, g = 200 - j, hip = [320, g - 58 + sq], sh = [320, g - 102 + sq], w = 7 * Math.sin(t / 170);
+  line("pl1", hip, knee(hip, [306, g], 33, -1), [306, g]); line("pl2", hip, knee(hip, [334, g], 33, 1), [334, g]); line("pt", hip, sh);
+  line("pa1", sh, [296, sh[1] - 12], [290 + w, sh[1] - 34]); line("pa2", sh, [344, sh[1] - 12], [350 + w, sh[1] - 34]);
+  at("ph", 320, sh[1] - 17); at("pb", 320, sh[1] - 20); const m = 2.5 * Math.sin(t / 190); $("prib").setAttribute("d", `M313 ${F(sh[1])}L${F(320 + m)} ${F(sh[1] + 23)}L327 ${F(sh[1])}`); $("pmed").setAttribute("cx", F(320 + m)); $("pmed").setAttribute("cy", F(sh[1] + 28));
+  at("psn", -60 + 215 * ((t / 17000) % 1), 272 + .8 * Math.sin(t / 180));
+  $("pconf").innerHTML = Array.from({ length: 30 }, (_, i) => { const y = (i * 41 + t * (.05 + i % 4 * .012)) % 200 + 58; return `<rect x="-4" y="-6" width="8" height="12" rx="2" fill="${["var(--accent)", "#f2d98b", "#b79bea", "var(--soft)"][i % 4]}" transform="translate(${F((i * 83.7) % 640 + 12 * Math.sin(t / 500 + i))} ${F(y)}) rotate(${F(t / 7 + i * 40)})"/>`; }).join("");
+ } },
+sail: { title: "No wind, no page", text: "I can see it from here. I am just not getting any closer.", go: "Sail back home", alt: "A sailor blowing at a limp sail, with a buoy numbered 404 out of reach", still: 1500,
+ svg: `<circle cx="436" cy="58" r="26" fill="var(--accent)" opacity=".85"/><g id="sbuoy"><path d="M560 206V112" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path id="sflag" fill="var(--accent)"/><text id="sft" ${T} font-size="19" fill="var(--on)">404</text><path d="M534 204h52l-9 34h-34z" fill="var(--ink)"/><path d="M538 218h44" stroke="var(--accent)" stroke-width="6"/></g><g id="sboat">
+  <path d="M220 40V204" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M218 176H336" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path id="ssail" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path id="sfold" stroke="var(--soft)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path id="spen" fill="var(--accent)"/>
+  <path class="body" d="M96 194L128 196L136 206"/><path class="body" id="sbody"/><path class="body" id="sarm" style="stroke-width:5"/><circle id="shead" r="12" fill="var(--ink)"/><path id="scap" d="M-12 -4a12 12 0 0 1 24 0zM10 -4h11" fill="var(--accent)" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><g id="spuff" fill="none" stroke="var(--soft)" stroke-width="3.5" stroke-linecap="round"></g>
+  <path d="M50 200H366Q352 236 310 240H106Q68 236 50 200z" fill="var(--accent)"/></g><path id="sw1" fill="var(--water)" opacity=".75"/><path id="sw2" fill="var(--water)"/>`,
+ draw(t) {
+  const c = (t / 3600) % 1, inhale = ease(c / .25) * (1 - ease((c - .25) / .1)), blow = ease((c - .28) / .08) * (1 - ease((c - .6) / .12)), b = 26 * ease((c - .42) / .12) * (1 - ease((c - .62) / .2)), d = 2 * Math.sin(t / 700), q = b / 26;
+  $("ssail").setAttribute("d", `M224 46Q${F(242 + b + d)} 84 ${F(256 + b)} 104Q${F(252 + b * 1.7 - d)} 126 ${F(284 + b)} 142Q${F(296 + b * .8)} 158 326 172Q298 ${F(184 + d)} 274 172Q250 ${F(186 - d)} 224 172z`);
+  $("sfold").setAttribute("d", `M234 86Q${F(236 + 14 * q)} 120 ${F(232 + 4 * q)} 152M256 126Q${F(252 + 16 * q)} 144 ${F(258 + 6 * q)} 160`);
+  $("spen").setAttribute("d", `M221 38L${F(226 + 24 * q)} ${F(64 - 18 * q)}L221 54z`);
+  const sh = [92 - 7 * inhale + 7 * blow, 148 - 3 * inhale]; line("sbody", [96, 194], sh); line("sarm", sh, [sh[0] + 12, 172], [126, 186]);
+  const h = [sh[0] + 5 + 3 * blow, sh[1] - 21]; $("shead").setAttribute("cx", h[0]); $("shead").setAttribute("cy", h[1]); $("shead").setAttribute("r", F(12 + 2.5 * inhale)); at("scap", h[0], h[1] - 3);
+  $("spuff").innerHTML = blow > .02 ? [-9, 0, 9].map((y, i) => { const m = ((t / 420 + i * .33) % 1) * 44; return `<path opacity="${F(blow)}" d="M${F(h[0] + 24 + m)} ${F(h[1] + 5 + y * 1.3)}q8 -5 16 0t16 0"/>`; }).join("") : "";
+  $("sboat").setAttribute("transform", `translate(0 ${F(1.5 * Math.sin(t / 900))}) rotate(${F(.8 * Math.sin(t / 1300))} 210 230)`);
+  const w = t / 260, x0 = 562, f = i => 3.5 * Math.sin(w - i) * i / 3; let top = `M${x0} 112`, bot = ""; [1, 2, 3].forEach(i => { top += `L${x0 + i * 20} ${F(112 + f(i))}`; bot = `L${x0 + i * 20} ${F(144 + f(i))}` + bot; });
+  $("sflag").setAttribute("d", top + `L${x0 + 50} ${F(128 + f(2.5))}` + bot + `L${x0} 144z`); at("sft", x0 + 25, 135 + f(1.3), 3 * Math.sin(w - 1.3));
+  $("sbuoy").setAttribute("transform", `translate(${F(9 * q)} ${F(2 * Math.sin(t / 600))}) rotate(${F(3 * Math.sin(t / 800))} 560 225)`);
+  $("sw1").setAttribute("d", wave(224, 1.5, t / 1600)); $("sw2").setAttribute("d", wave(236, 1.5, t / 2200 + 2));
+ } },
+math: { title: "Proof by 404", text: "The proof is short and complete. The page is neither.", go: "Back to the start", alt: "A blackboard with a proof that this page does not exist", still: 11500,
+ svg: `<rect x="34" y="22" width="430" height="206" rx="6" fill="#14233b" stroke="var(--accent)" stroke-width="7"/><g id="mt" font-family="'Chalkboard SE','Segoe Print','Comic Sans MS',system-ui,sans-serif" font-size="19" fill="#e8eef6"></g>
+  <rect id="mqed" width="13" height="13" fill="none" stroke="#5fcbd8" stroke-width="2.4"/><path d="M60 238h110" stroke="var(--soft)" stroke-width="5" stroke-linecap="round"/><path d="M0 268h640v12H0z" fill="var(--water)"/>
+  <path class="body" d="M540 196L528 232L530 266M540 196L552 232L556 266"/><path class="body" d="M540 196L538 144"/><path class="body" id="marm" style="stroke-width:5"/><path class="body" d="M538 146L556 168L542 184" style="stroke-width:5"/>
+  <circle id="mh" cx="536" cy="122" r="13" fill="var(--ink)"/><circle cx="528" cy="120" r="5.5" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M534 120h13" stroke="var(--accent)" stroke-width="3"/>`,
+ draw(t) {
+  const L = ["Let P be the page you asked for.", "Suppose P exists.", "Then the server can find P.", "But the server says 404.", "Contradiction. So P does not exist."];
+  let n = Math.floor((t % 13500) / 62), row = 0;
+  const all = n; $("mt").innerHTML = L.map((s, i) => { const k = Math.max(0, n); n -= s.length + 6; if (k > 0) row = i; return `<text x="58" y="${62 + i * 37}" ${i === 4 ? 'fill="#5fcbd8"' : ""}>${[...s].slice(0, k).join("")}</text>`; }).join("");
+  const last = $("mt").lastElementChild, done = all > L.join("").length + 4 * 6 + 5; $("mqed").setAttribute("opacity", done ? 1 : 0); if (done) { $("mqed").setAttribute("x", F(68 + last.getComputedTextLength())); $("mqed").setAttribute("y", 197); }
+  const writing = all < L.join("").length + 26, y = 62 + row * 37, hand = writing ? [478 + 4 * Math.sin(t / 60), Math.max(y, 98) + 4 * Math.cos(t / 75)] : [482, 160 + 3 * Math.sin(t / 250)];
+  const sh = [538, 147]; line("marm", sh, knee(sh, hand, 38, 1), hand);
+ } },
+xmas: { title: "This present is empty", text: "Santa checked his list twice. The page you asked for is not on it.", go: "Sleigh back home", alt: "Someone in a Santa hat shaking an empty present with the number 404", still: 2500,
+ svg: `<rect width="640" height="280" fill="#0f1c2e"/><g id="xs" fill="#e8eef6"></g><path d="M0 236Q160 220 330 234T640 228V280H0z" fill="#e8eef6"/>
+  <path d="M168 236v-28h22v28z" fill="#51607a"/><path d="M179 40L224 106H204L240 158H216L260 214H98L142 158H118L154 106H134z" fill="#0b7c8c" stroke="#0b7c8c" stroke-width="6" stroke-linejoin="round"/><path d="M179 18l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="#f2d98b"/><g id="xl"></g>
+  <g stroke="#0f1c2e" stroke-width="3"><rect x="262" y="202" width="50" height="38" rx="3" fill="#b79bea"/><path d="M287 202v38"/><rect x="58" y="210" width="42" height="32" rx="3" fill="#f2d98b"/><path d="M79 210v32"/></g>
+  <g stroke="#5fcbd8" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M440 188L430 212L428 242M440 188L452 212L454 242M440 188V138"/><path id="xa" stroke-width="5"/></g><g id="xh"><circle r="13" fill="#5fcbd8"/><path d="M-14 -5Q-10 -34 16 -30Q30 -26 27 -12Q18 -20 13 -5z" fill="#d9534f"/><path d="M-14 -5H14" stroke="#e8eef6" stroke-width="8" stroke-linecap="round"/><circle cx="27" cy="-10" r="5.5" fill="#e8eef6"/></g>
+  <g id="xb"><rect x="-32" y="-24" width="64" height="48" rx="4" fill="#e8f4f5" stroke="#0b7c8c" stroke-width="3"/><path d="M-32 -12H32" stroke="#d9534f" stroke-width="7"/><path d="M0 -24q-18 -20 -20 -4q4 6 20 4q18 -20 20 -4q-4 6 -20 4" fill="none" stroke="#d9534f" stroke-width="5"/><text y="14" ${T} font-size="19" fill="#14233b">404</text></g><g id="xq" ${T} font-size="26" fill="#f2d98b"><text id="xq1">?</text><text id="xq2">?</text></g>`,
+ draw(t) {
+  const c = (t / 3000) % 1, sh = ease(c / .08) * (1 - ease((c - .5) / .08)), bx = 494 + 5 * sh * Math.sin(t / 38), by = 132 - 16 * sh + 4 * sh * Math.cos(t / 47);
+  at("xb", bx, by, 9 * sh * Math.sin(t / 45)); $("xa").setAttribute("d", `M440 144L${F(456 + sh * 2)} 164L${F(bx - 32)} ${F(by + 14)}M440 144L464 172L${F(bx - 10)} ${F(by + 26)}`); at("xh", 442 + 2 * sh, 117, 8 * sh - 3);
+  const q = ease((c - .56) / .1) * (1 - ease((c - .92) / .07)); $("xq").setAttribute("opacity", F(q)); at("xq1", 474, 88 - 8 * q, -12); at("xq2", 520, 82 - 12 * q, 14);
+  $("xl").innerHTML = [[166, 76], [190, 92], [152, 122], [184, 134], [208, 142], [134, 178], [166, 186], [200, 176], [226, 194], [128, 204]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="5.5" fill="${["#f2d98b", "#b79bea", "#e8eef6"][i % 3]}" opacity="${Math.sin(t / 420 + i * 2.1) > -.2 ? 1 : .3}"/>`).join("");
+  $("xs").innerHTML = Array.from({ length: 44 }, (_, i) => `<circle cx="${F((i * 97.3 + 14 * Math.sin(t / 900 + i)) % 640)}" cy="${F((i * 53.7 + t * (.018 + i % 4 * .006)) % 250)}" r="${1.6 + i % 3 * .8}"/>`).join("");
+ } },
+nye: { get title() { return new Date().getMonth() ? "This page will not make it into the new year" : "This page did not make it into the new year"; }, get text() { return new Date().getMonth() ? "Have a good start! The rest of the website is coming along." : "Happy New Year! The rest of the website is still here."; }, go: "Start the year at home", alt: "Fireworks forming the number 404 above a town", still: 1500,
+ svg: `<rect width="640" height="280" fill="#0f1c2e"/><g id="nf"></g><path d="M0 280V240h40v-22l24 -16l24 16v22h34v-40h46v30h30v-26l28 -20l28 20v36h40v-20h26v-34l14 -26l14 26v34h30v16h40v-34h52v24h28v-18l26 -18l26 18v22h40v-32h44v28h60V280z" fill="#24506a"/><g fill="#f2d98b"><path d="M136 214h9v11h-9zM154 214h9v11h-9zM222 218h9v11h-9zM340 206h8v12h-8zM430 224h9v11h-9zM452 224h9v11h-9zM520 218h9v11h-9zM590 226h9v11h-9zM58 222h9v11h-9z"/></g>`,
+ draw(t) {
+  const col = ["#5fcbd8", "#e8eef6", "#b79bea"], G = { 4: ["1..1", "1..1", "1111", "...1", "...1"], 0: ["1111", "1..1", "1..1", "1..1", "1111"] }; let h = "";
+  [[110, 74, 0], [530, 70, .33], [330, 80, .66]].forEach(([x, y, o], j) => {
+   const c = (t / 3600 + o) % 1;
+   if (c < .22) { const k = c / .22; h += `<path d="M${x} ${F(270 - (270 - y) * k)}v${F(16 * (1 - k) + 4)}" stroke="#e8eef6" stroke-width="3" stroke-linecap="round"/>`; return; }
+   const k = (c - .22) / .78, r = 1 - (1 - Math.min(1, k * 2.2)) ** 3, a = F(Math.min(1, (1 - k) * 2)), fall = 26 * k * k;
+   if (j === 2) [..."404"].forEach((ch, n) => G[ch].forEach((row, ry) => [...row].forEach((p, rx) => { if (p === "1") h += `<circle opacity="${a}" cx="${F(x + ((n - 1) * 62 + (rx - 1.5) * 13) * r)}" cy="${F(y + (ry - 2) * 14 * r + fall)}" r="4.2" fill="#5fcbd8"/>`; })));
+   else for (let n = 0; n < 26; n++) { const w = n * 2.39996, d = (n % 2 ? 58 : 34) * r; h += `<circle opacity="${a}" cx="${F(x + d * Math.cos(w))}" cy="${F(y + d * Math.sin(w) + fall)}" r="3.2" fill="${col[n % 3]}"/>`; }
+  });
+  $("nf").innerHTML = h;
+ } },
+easter: { title: "This page ran away", text: "The Easter bunny is still trying to catch it.", go: "Hop back home", alt: "The Easter bunny chasing an egg with the number 404", still: 1000,
+ svg: `<circle cx="560" cy="58" r="26" fill="#f2d98b"/><g id="et"></g><path d="M0 226h640v54H0z" fill="var(--water)"/><g id="eg" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none"></g>
+  <g id="eb"><path id="eleg" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="-46" cy="-28" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><ellipse cx="-8" cy="-32" rx="38" ry="26" fill="var(--ink)"/><circle cx="34" cy="-56" r="20" fill="var(--ink)"/><g id="eear"><ellipse cx="22" cy="-94" rx="7" ry="26" transform="rotate(-18 22 -70)" fill="var(--ink)"/><ellipse cx="34" cy="-96" rx="7" ry="26" transform="rotate(-4 34 -70)" fill="var(--ink)"/><ellipse cx="34" cy="-96" rx="3" ry="17" transform="rotate(-4 34 -70)" fill="#b79bea"/></g><circle cx="41" cy="-60" r="3.6" fill="var(--bg)"/><circle cx="54" cy="-53" r="4" fill="#b79bea"/></g>
+  <path id="el1" class="body" style="stroke-width:5"/><path id="el2" class="body" style="stroke-width:5"/><g id="ee"><path d="M0 -44C22 -44 34 -10 34 8C34 28 18 38 0 38S-34 28 -34 8C-34 -10 -22 -44 0 -44z" fill="var(--accent)"/><path d="M-28 -12l9 -8 9 8 10 -8 10 8 9 -8 9 8" fill="none" stroke="#f2d98b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-27 24H27" stroke="#b79bea" stroke-width="6" stroke-linecap="round"/><text y="14" ${T} font-size="22" fill="var(--on)">404</text></g>`,
+ draw(t) {
+  const sc = t * .2, u = (t / 760) % 1, h = Math.sin(Math.PI * u), x = 190 + 22 * Math.sin(t / 1300), y = 246 - 46 * h;
+  at("eb", x, y, -16 * Math.cos(Math.PI * u)); $("eleg").setAttribute("d", `M-22 -14L${F(-26 - 18 * h)} ${F(-4 + 4 * h)}h16M18 -20L${F(24 + 14 * h)} ${F(-4 - 6 * h)}h8`); $("eear").setAttribute("transform", `rotate(${F(-24 * h)} 28 -70)`);
+  const ex = 452 + 16 * Math.sin(t / 900 + 1), b = 4 * Math.abs(Math.sin(t / 95)); at("ee", ex, 190 - b, 8 + 5 * Math.sin(t / 95));
+  [0, Math.PI].forEach((o, i) => { const s = Math.sin(t / 95 + o), f = [ex + 20 * s, 248 - 12 * Math.max(0, Math.cos(t / 95 + o))], a = [ex - 8 + 16 * i, 222 - b]; line("el" + (i + 1), a, f, [f[0] + 9, f[1]]); });
+  $("et").innerHTML = [0, 1, 2, 3, 4].map(i => { const q = ((i * 170 - sc * .3) % 850 + 850) % 850 - 90; return `<path d="M${F(q)} 230q14 -${46 + i % 2 * 14} 46 -28q22 -22 40 4q26 -4 24 24z" fill="var(--water)"/>`; }).join("");
+  $("eg").innerHTML = Array.from({ length: 9 }, (_, i) => { const q = ((i * 88 - sc) % 792 + 792) % 792 - 60, w = i % 2 ? 268 : 256; return i % 4 === 2 ? `<g stroke="none"><circle cx="${F(q)}" cy="${w - 6}" r="9" fill="var(--bg)"/><circle cx="${F(q)}" cy="${w - 6}" r="4" fill="#f2d98b"/></g>` : `<path d="M${F(q)} ${w}l-6 -13M${F(q)} ${w}v-16M${F(q)} ${w}l6 -13"/>`; }).join("");
+ } },
+april: { title: "Page found!", text: "April Fools. It is still a 404.", go: "Fine, take me home", alt: "A jack-in-the-box jumping out with a sign saying 404", still: 1900,
+ svg: `<g id="ac"></g><path d="M0 246h640v34H0z" fill="var(--water)"/><path id="asp" fill="none" stroke="var(--soft)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="aj"><path d="M-30 12Q0 34 30 12L22 40H-22z" fill="#b79bea"/><path d="M14 22L52 4" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M56 26V-34" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><rect x="24" y="-72" width="72" height="42" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="60" y="-43" ${T} font-size="24" fill="var(--accent)">404</text>
+  <circle cy="-8" r="23" fill="var(--ink)"/><path d="M-23 -14Q-44 -52 -56 -26Q-34 -40 -12 -28Q0 -66 -2 -72Q14 -44 12 -28Q22 -40 23 -14Q0 -24 -23 -14z" fill="var(--accent)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/><circle cx="-56" cy="-24" r="6" fill="#f2d98b"/><circle cx="-2" cy="-74" r="6" fill="#f2d98b"/><circle cx="-8" cy="-9" r="3.4" fill="var(--bg)"/><circle cx="8" cy="-9" r="3.4" fill="var(--bg)"/><path d="M-10 0Q0 11 10 0" stroke="var(--bg)" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+  <g id="abox"><rect x="-56" y="-88" width="112" height="88" rx="5" fill="var(--accent)"/><path d="M0 -72l9 19 21 2 -16 14 5 21 -19 -11 -19 11 5 -21 -16 -14 21 -2z" fill="#f2d98b"/><g id="acr"><path d="M0 0V-22H16" stroke="var(--ink)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g id="alid"><rect x="0" y="-12" width="120" height="13" rx="4" fill="var(--ink)"/></g></g>`,
+ draw(t) {
+  const c = (t % 5200) / 5200, k = (c - .3) * 5.2, out = c < .3 ? 0 : (1 - Math.exp(-4 * k) * Math.cos(9 * k)) * (1 - ease((c - .92) / .06)), wob = c < .3 ? 2.5 * ease(c / .3) * Math.sin(t / 34) : 0;
+  at("abox", 320 + wob, 256); at("acr", 56, -42, c < .3 ? t / 3.2 : 0); at("alid", -60, -88, c < .3 ? 0 : -112 * Math.min(1, ease(k / .12)) * (1 - ease((c - .94) / .05)));
+  const y = 212 - 86 * out, sw = 9 * out * Math.sin(t / 300); at("aj", 320 + sw, y, sw); $("aj").setAttribute("opacity", out > .04 ? 1 : 0); $("asp").setAttribute("opacity", out > .04 ? 1 : 0);
+  let d = "M320 200"; for (let i = 1; i <= 7; i++) d += `L${F(320 + sw * i / 7 + (i % 2 ? 17 : -17))} ${F(200 + (y + 38 - 200) * i / 7)}`; $("asp").setAttribute("d", d);
+  $("ac").innerHTML = c < .3 ? "" : Array.from({ length: 34 }, (_, i) => { const a = i * 2.39996, v = 90 + (i * 37) % 110, q = Math.min(k, 3.6); return `<rect x="-4" y="-6" width="8" height="12" rx="2" fill="${["var(--accent)", "#f2d98b", "#b79bea", "var(--soft)"][i % 4]}" opacity="${F(Math.max(0, 1 - q / 3.2))}" transform="translate(${F(320 + v * Math.cos(a) * 1.7 * (1 - Math.exp(-1.6 * q)))} ${F(130 - v * Math.abs(Math.sin(a)) * (1 - Math.exp(-2.4 * q)) + 34 * q * q)}) rotate(${F(q * 220 + i * 30)})"/>`; }).join("");
+ } },
+ghost: { title: "This page is a ghost", text: "It was here once. Some say it still haunts the server.", go: "Run home", alt: "A ghost with the number 404 floating over a graveyard", still: 1200,
+ svg: `<rect width="640" height="280" fill="#0f1c2e"/><circle cx="500" cy="78" r="42" fill="#f2d98b"/><circle cx="486" cy="68" r="7" fill="#d9c078"/><circle cx="514" cy="90" r="10" fill="#d9c078"/><g id="hb" fill="#b79bea"></g>
+  <path d="M0 232Q170 214 340 230T640 226V280H0z" fill="#24506a"/><g fill="#a3b1c6"><path d="M84 240v-44a26 26 0 0 1 52 0v44zM500 242v-38a24 24 0 0 1 48 0v38z"/></g><g ${T} font-size="15" fill="#14233b"><text x="110" y="206">RIP</text><text x="524" y="212">RIP</text></g>
+  <g id="hp"></g><ellipse id="hs" cy="252" ry="7" fill="#0f1c2e" opacity=".45"/><g id="hg"><path id="hbody" fill="#e8eef6"/><ellipse cx="-14" cy="-38" rx="6" ry="9" fill="#14233b"/><ellipse cx="14" cy="-38" rx="6" ry="9" fill="#14233b"/><ellipse id="hm" cy="-18" rx="7" fill="#14233b"/><text y="20" ${T} font-size="24" fill="#0b7c8c">404</text></g>`,
+ draw(t) {
+  const x = 310 + 70 * Math.sin(t / 1700), y = 142 + 14 * Math.sin(t / 620), w = t / 260; at("hg", x, y, 6 * Math.cos(t / 1700));
+  let d = "M-44 46V-24A44 44 0 0 1 44 -24V46"; for (let i = 0; i <= 22; i++) d += `L${F(44 - 4 * i)} ${F(50 + 8 * Math.sin(i * .86 + w))}`; $("hbody").setAttribute("d", d + "z");
+  $("hm").setAttribute("ry", F(7 + 4 * Math.sin(t / 420))); $("hs").setAttribute("cx", x); $("hs").setAttribute("rx", F(44 - (y - 142) * -.5));
+  $("hb").innerHTML = [0, 1, 2].map(i => { const q = 700 - (t * (.05 + i * .012) + i * 260) % 780, r = 50 + i * 26 + 10 * Math.sin(t / 500 + i), k = 9 * Math.sin(t / 90 + i); return `<path d="M${F(q)} ${F(r)}q-10 ${F(-10 - k)} -24 ${F(-k)}q8 0 12 8q6 -3 12 4q6 -7 12 -4q4 -8 12 -8q-14 ${F(-10 + k * 0)} -24 0z"/>`; }).join("");
+  const gl = .65 + .35 * Math.sin(t / 170) * Math.sin(t / 97); $("hp").innerHTML = [[190, 246, 1], [428, 250, .8], [598, 254, .9]].map(([a, b, s]) => `<g transform="translate(${a} ${b}) scale(${s})"><path d="M0 -42q2 -10 10 -12" stroke="#5fcbd8" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cy="-20" rx="30" ry="22" fill="#d98a3d"/><ellipse cy="-20" rx="13" ry="22" fill="none" stroke="#b06a28" stroke-width="3"/><path opacity="${F(gl)}" d="M-16 -24l7 -9 7 9zM2 -24l7 -9 7 9zM-17 -14q17 15 34 0l-6 1 -4 -4 -4 5h-6l-4 -5 -4 4z" fill="#f2d98b"/></g>`).join("");
+ } },
+handball: { title: "Great shot, no page behind it", text: "The ball went in, through the net and out of the hall.", go: "Throw yourself home", alt: "A handball player jumping and shooting a ball numbered 404 through a hole in the net", still: 1250,
+ svg: `<path d="M0 236h640v44H0z" fill="#d9a873"/><path d="M330 280Q352 244 420 236" stroke="#fff" stroke-width="4" fill="none"/><g fill="var(--water)">${Array.from({ length: 16 }, (_, i) => `<circle cx="${14 + i * 41}" cy="${26 + i % 2 * 13}" r="13"/>`).join("")}</g><path id="a1n" stroke="var(--soft)" stroke-width="2" fill="none"/><path id="a1h" fill="var(--tint)" stroke="var(--soft)" stroke-width="2.5"/><path d="M470 238V104H610" stroke="#c2453f" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M470 238V104H610" stroke="#fff" stroke-width="9" stroke-dasharray="14 14" fill="none"/>${MAN("a1k", "#7a55c7")}${MAN("a1p")}<g id="a1b"><circle r="14" fill="#f2b04a" stroke="var(--ink)" stroke-width="3"/><text y="4.5" ${T} font-size="12" fill="#14233b">404</text></g>`,
+ draw(t) {
+  const c = t % 4600, run = ease(c / 700), j = c > 550 && c < 1450 ? Math.sin(Math.PI * (c - 550) / 900) : 0, x = 90 + 150 * run + 60 * ease((c - 550) / 900), g = 246 - 62 * j, th = ease((c - 940) / 150), sw = Math.sin(t / 75) * (1 - Math.min(1, j * 4)) * (c < 1500 ? 1 : 0);
+  const hip = [x, g - 62], sh = [x + 9 + 9 * th, g - 108], hd = c < 940 ? [sh[0] - 20, sh[1] - 26 * Math.min(1, c / 500) + 6] : [sh[0] + 34 * th, sh[1] - 26 + 34 * ease((c - 1090) / 300)];
+  const cheer = ease((c - 1900) / 300) * (1 - ease((c - 4200) / 300)); man("a1p", hip, sh, j > .05 ? [x - 34, g - 14] : [x - 13 - 14 * sw, g], j > .05 ? [x + 22, g - 26] : [x + 13 + 14 * sw, g], cheer ? [hd[0] * (1 - cheer) + (sh[0] + 20) * cheer, hd[1] * (1 - cheer) + (sh[1] - 38) * cheer] : hd, [sh[0] + 26 * (1 - th) - 22 * cheer, sh[1] + 14 - 50 * cheer]);
+  let b; if (c < 1040) b = [hd[0], hd[1] - 12]; else { const u = (c - 1040) / 420; b = [312 + 252 * u, 88 + 48 * u * (u < 1.05 ? 1 : 1)]; if (u > 1) b = [564 + 190 * (u - 1), 136 - 40 * (u - 1) + 46 * (u - 1) ** 2]; } at("a1b", b[0], b[1], t / 3);
+  const dive = ease((c - 1120) / 330) * (1 - ease((c - 4200) / 300)), kx = 520 - 30 * dive, ky = 246; man("a1k", [kx, ky - 60 + 22 * dive], [kx - 26 * dive, ky - 106 + 44 * dive], [kx - 10 + 40 * dive, ky], [kx + 14 + 34 * dive, ky], [kx - 26 - 42 * dive, ky - 118 + 50 * dive], [kx + 26 - 72 * dive, ky - 118 + 74 * dive]);
+  const hit = c > 1460 ? Math.exp(-(c - 1460) / 350) * Math.cos((c - 1460) / 60) * 16 : 0; let n = ""; for (let i = 0; i < 8; i++) n += `M${480 + i * 18} 110Q${F(480 + i * 18 + hit)} 160 ${480 + i * 18} 238`; for (let i = 0; i < 7; i++) n += `M476 ${118 + i * 19}Q${540} ${F(118 + i * 19 + hit * .3)} 612 ${118 + i * 19}`; $("a1n").setAttribute("d", n); $("a1h").setAttribute("d", c > 1460 && c < 4400 ? "M544 128l10 -12 14 5 14 -4 4 16 -6 12 -14 8 -14 -4 -10 -8z" : "");
+ } },
+bowl: { title: "Perfect throw, nobody there", text: "This page ran the wrong route.", go: "Run it back home", alt: "A quarterback throwing a perfect pass while snail 404 runs the other way", still: 1700,
+ svg: `<path d="M0 206h640v74H0z" fill="#7fb07a"/><g stroke="#fff" stroke-width="3" opacity=".85">${[40, 150, 260, 370, 480, 590].map(x => `<path d="M${x} 206l${(x - 320) * .16} 74"/>`).join("")}</g><g ${T} font-size="15" fill="#fff"><text x="205" y="226">40</text><text x="322" y="226">4</text><text x="430" y="226">40</text></g><path d="M560 206V150M530 150H590M530 150V62M590 150V62" stroke="#f2d98b" stroke-width="7" fill="none" stroke-linecap="round"/><g id="b1x"><ellipse rx="34" ry="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 7"/><path d="M0 -14v-22M-7 -21l7 8 7 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>${MAN("b1p")}<g id="b1he"><path d="M-15 6V-3a15 15 0 0 1 30 0L16 2H3V10H-9z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 3H18V9H5" stroke="var(--ink)" stroke-width="2.4" fill="none"/></g><g id="b1s">${SNAIL("b1")}<path d="M20 -26a13 13 0 0 1 26 -5l4 4h-8v6z" fill="#c2453f" stroke="var(--ink)" stroke-width="2"/></g><g id="b1b"><path d="M-17 0Q0 -17 17 0Q0 17 -17 0z" fill="#a5673a" stroke="#14233b" stroke-width="2.5"/><path d="M-7 0H7M-4 -3v6M0 -3v6M4 -3v6" stroke="#fff" stroke-width="1.8"/></g>`,
+ draw(t) {
+  const c = t % 6000, back = ease((c - 200) / 600), th = ease((c - 850) / 150), g = 256, sh = [112 - 8 * back + 12 * th, 146], look = ease((c - 3200) / 300) * (1 - ease((c - 5600) / 300)), hd = c < 850 ? [sh[0] - 14 * back + 10, sh[1] - 26 * back + 8] : [sh[0] + 34, sh[1] - 28 + 34 * ease((c - 1000) / 400)];
+  man("b1p", [110, 192], sh, [92, g], [130, g], look ? [sh[0] + 14, sh[1] - 22 * look + 10] : hd, look ? [sh[0] - 14, sh[1] - 22 * look + 10] : [sh[0] + 28 * (1 - th), sh[1] - 4 + 30 * th]); at("b1he", sh[0] + 4, sh[1] - 23, 4 * look);
+  let b, r = -20; if (c < 930) b = [hd[0], hd[1] - 9]; else { const u = (c - 930) / 1700; if (u < 1) { b = [142 + 298 * u, 112 + 136 * u - 4 * 105 * u * (1 - u)]; r = -38 + 82 * u; } else { const v = (c - 2630) / 700; b = [440 + 46 * Math.min(v, 2.4), 248 - 40 * Math.abs(Math.sin(v * 3.3)) * Math.exp(-v * 1.3)]; r = 44 + 300 * Math.min(v, 2.4); } } at("b1b", b[0], b[1], r);
+  at("b1x", 446, 250); $("b1x").setAttribute("opacity", F(.55 + .45 * Math.sin(t / 160))); const sx = 420 - 250 * ((c - 500) / 5500); at("b1s", c < 500 ? 420 : sx, 276, 0, 1); $("b1sn").querySelector("text").setAttribute("transform", "translate(-8 0) scale(-1 1)"); $("b1s").setAttribute("transform", `translate(${F(c < 500 ? 420 : sx)} 274) scale(-.8 .8)`);
+ } },
+review: { title: "VAR checked it, no page", text: "After a four minute review, the goal and the page were both taken back.", go: "Accept and go home", alt: "A referee at a video screen signalling that page 404 does not count", still: 4200,
+ svg: `<path d="M0 214h640v66H0z" fill="#7fb07a"/><path d="M0 214h110v66H0zM220 214h110v66H220zM440 214h110v66H440z" fill="#8fbf8a"/><g fill="var(--water)">${Array.from({ length: 30 }, (_, i) => `<circle cx="${12 + i * 22}" cy="${22 + i % 3 * 12}" r="9"/>`).join("")}</g><path d="M0 62h640" stroke="var(--soft)" stroke-width="4"/>
+  <path d="M470 248V186M434 250H506" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><rect x="364" y="72" width="212" height="122" rx="9" fill="var(--ink)"/><rect x="376" y="84" width="188" height="98" rx="3" fill="#7fb07a"/><clipPath id="c1c"><rect x="376" y="84" width="188" height="98"/></clipPath><g clip-path="url(#c1c)"><path d="M536 98V170H564M536 98h28" stroke="#fff" stroke-width="4" fill="none"/><g id="c1l"><path d="M0 84V182" stroke="#c2453f" stroke-width="3"/></g><path d="M452 84V182" stroke="#5fcbd8" stroke-width="3"/><g id="c1s">${SNAIL("c1")}</g><circle id="c1b" r="6" fill="#fff" stroke="#14233b" stroke-width="2"/></g><rect x="376" y="84" width="56" height="17" fill="#14233b"/><text x="404" y="97" ${T} font-size="11" fill="#f2d98b">REPLAY</text><g id="c1r"><rect x="392" y="112" width="156" height="42" rx="5" fill="#c2453f"/><text x="470" y="139" ${T} font-size="19" fill="#fff">NO PAGE 404</text></g>
+  ${MAN("c1m")}<path id="c1w" stroke="#f2d98b" stroke-width="13" stroke-linecap="round"/><g id="c1q" stroke="var(--accent)" stroke-width="3.5" fill="none" stroke-dasharray="6 6"></g>`,
+ draw(t) {
+  const c = t % 8000, box = ease((c - 200) / 300) * (1 - ease((c - 1500) / 300)), lean = ease((c - 1700) / 400) * (1 - ease((c - 3500) / 300)), no = ease((c - 3700) / 250) * (1 - ease((c - 7400) / 300)), wv = no * Math.sin((c - 3700) / 150), hip = [220 + 26 * lean, 188], sh = [222 + 42 * lean, 140 + 5 * lean], g = 252;
+  const q = ((c % 2000) / 2000), px = 44 * Math.sin(2 * Math.PI * c / 900) * box; const h1 = [sh[0] + 30 + 0 * px, sh[1] + 10], b1 = [sh[0] - 32 * box - 40 * no * (1 - .4 * wv) - 14 * (1 - box) * (1 - no), sh[1] - 26 * box * Math.cos(c / 160) + 22 * (1 - box) * (1 - no) + 24 * no - 10 * no * wv], b2 = [sh[0] + 32 * box + 40 * no * (1 + .4 * wv) + 16 * (1 - box) * (1 - no), sh[1] - 26 * box * Math.cos(c / 160) + 22 * (1 - box) * (1 - no) + 24 * no + 10 * no * wv];
+  man("c1m", hip, sh, [206 + 20 * lean, g], [236 + 20 * lean, g], b1, b2); $("c1w").setAttribute("d", `M${F(hip[0])} ${F(hip[1] - 8)}L${F(sh[0])} ${F(sh[1] + 7)}`); $("c1q").innerHTML = box > .5 ? `<rect x="${F(sh[0] - 34)}" y="${F(sh[1] - 60)}" width="68" height="62" rx="4"/>` : "";
+  const r = Math.abs(((c / 1500) % 2) - 1); at("c1s", 418 + 26 * r, 168, 0, .55); $("c1sn").setAttribute("transform", ""); $("c1b").setAttribute("cx", F(470 + 74 * r)); $("c1b").setAttribute("cy", F(160 - 26 * r)); $("c1l").setAttribute("transform", `translate(${F(446 + 26 * r)} 0)`); $("c1r").setAttribute("opacity", F(ease((c - 3400) / 200) * (1 - ease((c - 7600) / 200))));
+ } },
+tour: { title: "This page took a coffee break", text: "The race is already in the mountains. The page is still at the café.", go: "Ride back home", alt: "A cyclist racing past a café where snail 404 is having coffee", still: 1700,
+ svg: `<circle cx="96" cy="54" r="25" fill="#f2d98b"/><path id="d1m" fill="var(--water)"/><path id="d1m2" fill="#8fbf8a" opacity=".7"/><path d="M0 214h640v66H0z" fill="#a3b1c6"/><path d="M0 214h640v8H0z" fill="#7fb07a"/><g id="d1r" stroke="#fff" stroke-width="5" stroke-linecap="round"></g><g id="d1c"><path d="M-92 214V112H74V214z" fill="#f6efdc" stroke="#14233b" stroke-width="3"/><path d="M-102 112H84L74 138H-92z" fill="#c2453f" stroke="#14233b" stroke-width="3" stroke-linejoin="round"/><path d="M-60 112l-4 26M-16 112l-2 26M28 112l0 26" stroke="#fff" stroke-width="12"/><text x="-9" y="103" ${T} font-size="19" fill="var(--ink)">CAFÉ</text><path d="M-70 156h36v58h-36z" fill="#8a5a30" stroke="#14233b" stroke-width="3"/><path d="M38 184H96M67 184V216" stroke="#14233b" stroke-width="5" stroke-linecap="round"/><path d="M54 170h16v13H54zM70 173h6v6h-6" fill="#fff" stroke="#14233b" stroke-width="2.5"/><path d="M80 183l3 -11h11l2 11z" fill="#e58a7b" stroke="#14233b" stroke-width="2"/><path id="d1st" stroke="#a3b1c6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="translate(-10 216) scale(.82)">${SNAIL("d1")}</g></g>
+  <g id="d1b"><g fill="none" stroke="#14233b" stroke-width="4.5"><circle cx="-44" cy="0" r="30"/><circle cx="50" cy="0" r="30"/></g><g id="d1sp" stroke="#14233b" stroke-width="1.6"></g><path d="M-44 0L-18 -44H36L6 0zM-18 -44L6 0M36 -44L50 0M36 -44L33 -57H48Q56 -50 46 -44M-24 -52H-8M-18 -44L-16 -52" stroke="#0b7c8c" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path class="body" id="d1l2" style="stroke:var(--ink);opacity:.6"/><path class="body" id="d1l1"/><path class="body" d="M-14 -56L22 -92" style="stroke:#f2d98b;stroke-width:15"/><path class="body" d="M22 -90L30 -68L46 -56" style="stroke-width:5"/><circle cx="37" cy="-104" r="12" fill="var(--ink)"/><path d="M22 -106Q26 -122 40 -120Q52 -116 50 -106z" fill="#c2453f" stroke="var(--ink)" stroke-width="2"/></g>`,
+ draw(t) {
+  const sc = t * .17; let d = "M0 230", e = "M0 230"; for (let x = 0; x <= 640; x += 16) { const u = (x + sc * .16) / 74, v = (x + sc * .4) / 90; d += `L${x} ${F(128 - 44 * Math.abs(Math.sin(u)) - 22 * Math.sin(u * .37))}`; e += `L${x} ${F(188 - 13 * Math.sin(v) - 8 * Math.sin(v * 2.3))}`; } $("d1m").setAttribute("d", d + "V230z"); $("d1m2").setAttribute("d", e + "V230z");
+  $("d1r").innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<path d="M${F(((i * 130 - sc * 1.6) % 780 + 780) % 780 - 80)} 254h56"/>`).join(""); at("d1c", ((560 - sc) % 1000 + 1000) % 1000 - 160, 0);
+  $("d1st").setAttribute("d", `M59 165q${F(3 * Math.sin(t / 300))} -6 0 -11t0 -10M66 165q${F(3 * Math.sin(t / 300 + 1))} -6 0 -11`);
+  at("d1b", 262 + 16 * Math.sin(t / 1300), 236 + .9 * Math.sin(t / 90), 0); const a = t / 200; $("d1sp").innerHTML = [-44, 50].map(cx => [0, 1, 2, 3].map(i => { const q = a + i * Math.PI / 4; return `<path d="M${F(cx + 29 * Math.cos(q))} ${F(29 * Math.sin(q))}L${F(cx - 29 * Math.cos(q))} ${F(-29 * Math.sin(q))}"/>`; }).join("")).join("");
+  [0, Math.PI].forEach((o, i) => { const f = [6 + 11 * Math.cos(a + o), -2 + 11 * Math.sin(a + o)]; line("d1l" + (i + 1), [-14, -54], knee([-14, -54], f, 34, 1), f); });
+ } },
+lane: { title: "Lane 4 did not start", text: "In rowing, that is called DNS. On the web, it is usually DNS too.", go: "Row back home", alt: "Six rowing lanes seen from above, with lane 4 empty", still: 2600,
+ svg: `<rect width="640" height="280" fill="#5fb3c4"/><g id="e1w" stroke="#8fd3df" stroke-width="3" stroke-linecap="round" fill="none"></g><g fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 13" stroke-linecap="round">${[48, 94, 140, 186, 232].map(y => `<path d="M52 ${y}H640"/>`).join("")}</g><path d="M0 0H52V280H0z" fill="#0b7c8c"/><g ${T} font-size="22" fill="#fff">${[1, 2, 3, 4, 5, 6].map(i => `<text x="26" y="${i * 46 - 14}">${i}</text>`).join("")}</g><path d="M584 0V280" stroke="#c2453f" stroke-width="5"/><path d="M584 0V280" stroke="#fff" stroke-width="5" stroke-dasharray="10 10"/>
+  <g id="e1b"></g><g><path d="M66 157h64q8 4 0 8H66z" fill="#d9a873" stroke="#14233b" stroke-width="2"/><g id="e1s"><rect x="150" y="146" width="188" height="30" rx="5" fill="#fff" stroke="#14233b" stroke-width="3"/><text x="244" y="167" ${T} font-size="17" fill="#c2453f">404 · DNS</text></g></g><g id="e1d"><ellipse rx="15" ry="9" fill="#f2d98b" stroke="#14233b" stroke-width="2"/><circle cx="13" cy="-6" r="7" fill="#f2d98b" stroke="#14233b" stroke-width="2"/><path d="M19 -6l8 2 -8 2z" fill="#e8934a"/><circle cx="15" cy="-8" r="1.6" fill="#14233b"/></g>`,
+ draw(t) {
+  const D = 9000, c = t % D; $("e1b").innerHTML = [[1, "#c2453f", .96], [2, "#f2d98b", 1.02], [3, "#7a55c7", .99], [5, "#14233b", 1.05], [6, "#fff", .93]].map(([l, col, v], k) => {
+   const s = (c / 640 + k * .13) % 1, pull = Math.sin(2 * Math.PI * s), x = 158 + 600 * v * (c / D) + 5 * pull, y = l * 46 - 21; const cr = [0, 1, 2, 3].map(i => { const px = -34 + i * 22, a = (pull * 34) * Math.PI / 180, up = i % 2 ? 1 : -1; return `<circle cx="${F(px + 3 * pull)}" r="4.6" fill="#14233b"/><path d="M${px} 0L${F(px - 19 * Math.sin(a))} ${F(up * 17 * Math.cos(a))}" stroke="#f6efdc" stroke-width="2.4"/><path d="M${F(px - 15 * Math.sin(a))} ${F(up * 14 * Math.cos(a))}L${F(px - 21 * Math.sin(a))} ${F(up * 19 * Math.cos(a))}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`; }).join("");
+   return `<g transform="translate(${F(x)} ${y})"><path d="M-70 -5q-14 -5 -26 -5M-70 5q-14 5 -26 5" stroke="#fff" stroke-width="2.5" opacity=".7" fill="none"/><path d="M-66 0Q-30 -8 20 -7Q52 -6 70 0Q52 6 20 7Q-30 8 -66 0z" fill="${col}" stroke="#14233b" stroke-width="2"/>${cr}</g>`; }).join("");
+  $("e1w").innerHTML = Array.from({ length: 12 }, (_, i) => `<path d="M${F((i * 113 + 14 * Math.sin(t / 900 + i)) % 560 + 62)} ${16 + i * 23 % 260}q8 -5 16 0t16 0"/>`).join(""); at("e1s", 0, 1.5 * Math.sin(t / 500)); at("e1d", 380 + 46 * Math.sin(t / 2400), 163 + 3 * Math.sin(t / 500), 5 * Math.sin(t / 500));
+ } },
+block: { title: "Blocked by number 404", text: "I had a clear shot at the page. Then a very long arm came along.", go: "Dribble back home", alt: "A very tall defender with the number 404 swatting a basketball away", still: 1500,
+ svg: `<path d="M0 246h640v34H0z" fill="#d9a873"/><path d="M596 246V84L560 74" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M556 26V112" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><path d="M502 100a26 7 0 0 0 52 0a26 7 0 0 0 -52 0" fill="none" stroke="#c2453f" stroke-width="5"/><path d="M505 104l8 34M514 107l6 32M528 108v32M542 107l-6 32M551 104l-8 34M509 122h38" stroke="var(--soft)" stroke-width="2.4"/>
+  <path d="M356 246V182M396 246V182M356 246h-13M396 246h13" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><path d="M350 186V96Q352 84 366 84H386Q400 84 402 96V186z" fill="#7a55c7" stroke="var(--ink)" stroke-width="3.5"/><text x="376" y="138" ${T} font-size="22" fill="#fff">404</text><path id="f1a" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="f1a2" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g id="f1h"><circle cx="376" cy="60" r="19" fill="var(--ink)"/><path d="M358 53Q376 46 394 53" stroke="#f2d98b" stroke-width="6" fill="none"/><circle cx="369" cy="61" r="2.6" fill="var(--bg)"/><circle cx="381" cy="61" r="2.6" fill="var(--bg)"/><path d="M367 69q7 6 13 0" stroke="var(--bg)" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>${MAN("f1p")}<g id="f1b"><circle r="16" fill="#e8934a" stroke="var(--ink)" stroke-width="3"/><path d="M-16 0H16M0 -16V16M-11 -11Q-3 0 -11 11M11 -11Q3 0 11 11" stroke="var(--ink)" stroke-width="2" fill="none"/></g><g id="f1z" stroke="#f2d98b" stroke-width="5" stroke-linecap="round"></g>`,
+ draw(t) {
+  const c = t % 5200, cr = ease(c / 350) * (1 - ease((c - 420) / 200)), j = c > 560 && c < 1200 ? Math.sin(Math.PI * (c - 560) / 640) * 30 : 0, g = 252 - j, sad = ease((c - 2000) / 300) * (1 - ease((c - 4800) / 300)), hip = [196, g - 62 + 16 * cr], sh = [199, g - 107 + 20 * cr], hit = c > 1290;
+  let b; if (c < 800) b = [218, sh[1] - 30 + 24 * cr]; else if (!hit) { const u = (c - 800) / 490; b = [218 + 96 * u, 78 - 40 * u]; } else { const u = (c - 1290) / 1000; b = [314 - 330 * u, 38 + 20 * u + 300 * u * u]; if (b[1] > 236) { const v = u - .78; b = [314 - 330 * u, 236 - 70 * Math.abs(Math.sin(v * 5)) * Math.exp(-v * 1.2)]; } } at("f1b", b[0], b[1], hit ? -t / 1.6 : t / 4);
+  man("f1p", hip, sh, [184, g], [210, g], sad ? [sh[0] - 12, sh[1] - 26] : [Math.min(sh[0] + 20, b[0] - 8), sh[1] - 32 + 26 * cr], sad ? [sh[0] + 14, sh[1] - 26] : [sh[0] + 26, sh[1] - 28 + 26 * cr]);
+  const up = ease((c - 950) / 300) * (1 - ease((c - 1700) / 350)), sw = ease((c - 1250) / 120), tip = [352 - 26 * up - 14 * up * sw, 172 - 148 * up + 22 * up * sw]; $("f1a").setAttribute("d", `M356 98L${F(338 - 4 * up)} ${F(136 - 66 * up)}L${F(tip[0])} ${F(tip[1])}`); const wag = c > 2300 && c < 4600 ? Math.sin(t / 130) * 9 : 0, w = ease((c - 2300) / 250) * (1 - ease((c - 4600) / 250)); $("f1a2").setAttribute("d", `M396 98L${F(416 + 6 * w)} 136L${F(414 + 18 * w + wag)} ${F(172 - 78 * w)}`); $("f1h").setAttribute("transform", `translate(${F(wag * .3)} 0)`);
+  const z = (c - 1290) / 260; $("f1z").innerHTML = z > 0 && z < 1 ? [0, 1, 2, 3, 4, 5, 6].map(i => { const a = i * .9, r = 20 + 20 * z; return `<path opacity="${F(1 - z)}" d="M${F(314 + r * Math.cos(a))} ${F(38 + r * Math.sin(a))}L${F(314 + (r + 11) * Math.cos(a))} ${F(38 + (r + 11) * Math.sin(a))}"/>`; }).join("") : "";
+ } },
+wall: { title: "This page hit the wall", text: "Kilometre 30. Every runner knows the feeling.", go: "Walk home slowly", alt: "A marathon runner running into a brick wall with the number 404", still: 1900,
+ svg: `<g fill="var(--water)"><path d="M0 226h640v54H0z"/><path d="M34 226V130H86V226zM98 226V100H142V226zM154 226V142H206V226zM560 226V120H610V226z"/></g><path d="M0 256h640" stroke="var(--bg)" stroke-width="4" stroke-dasharray="40 26"/><path d="M250 232V150" stroke="var(--ink)" stroke-width="5"/><rect x="216" y="112" width="70" height="40" rx="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/><text x="251" y="139" ${T} font-size="20" fill="var(--on)">KM 30</text>
+  <g id="h1w"><rect x="420" y="70" width="104" height="182" fill="#c96f4a" stroke="var(--ink)" stroke-width="4"/><path d="M420 96H524M420 122H524M420 148H524M420 174H524M420 200H524M420 226H524M454 70v26M490 70v26M436 96v26M472 96v26M508 96v26M454 122v26M490 122v26M436 148v26M508 148v26M454 174v26M490 174v26M436 200v26M472 200v26M508 200v26M454 226v26M490 226v26" stroke="#f3d9c4" stroke-width="3"/><rect x="432" y="136" width="80" height="46" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="472" y="168" ${T} font-size="27" fill="#c2453f">404</text></g>${RUNNER("h1")}<g id="h1s"></g><path id="h1d" fill="var(--soft)"/>`,
+ draw(t) {
+  const c = t % 6200, T1 = 1500, y = 246; let x; if (c < T1) x = -50 + 432 * c / T1; else { const u = Math.min(1, (c - T1) / 500); x = 382 - 46 * ease(u); }
+  if (c < T1) runner("h1", t, x, y); else { const u = ease((c - T1) / 480), gone = 1 - ease((c - 5700) / 400), hip = [x, y - 65 + 53 * u], sh = [x - 13 * u + 4, y - 112 + 61 * u], wob = 3 * Math.sin(t / 220) * u; line("h1l1", hip, knee(hip, [x + 36 * u + 4, y - 2], 36, 1), [x + 36 * u + 4, y - 2]); line("h1l2", hip, knee(hip, [x + 48 * u, y], 36, 1), [x + 48 * u, y]); line("h1t", hip, sh); line("h1a1", sh, [sh[0] - 14, sh[1] + 22], [sh[0] - 22, y - 2 - 20 * (1 - u)]); line("h1a2", sh, [sh[0] + 15, sh[1] - 4], [sh[0] + 10 + wob, sh[1] - 22]); at("h1h", sh[0] + 2 + wob, sh[1] - 20); at("h1b", sh[0] + 2 + wob, sh[1] - 22, wob * 2); $("h1s").setAttribute("opacity", F(u * gone)); $("h1s").innerHTML = [0, 1, 2, 3].map(i => { const a = t / 420 + i * Math.PI / 2; return `<path transform="translate(${F(sh[0] + 2 + 30 * Math.cos(a))} ${F(sh[1] - 42 + 8 * Math.sin(a))})" d="M0 -8l2.4 5 5.6 .7 -4 4 1 5.500 -5 -2.700 -5 2.700 1 -5.500 -4 -4 5.600 -.7z" fill="#f2d98b" stroke="#b8892f" stroke-width="1.2"/>`; }).join(""); }
+  if (c < T1) $("h1s").innerHTML = ""; const k = c > T1 ? Math.exp(-(c - T1) / 180) * Math.sin((c - T1) / 22) * 4 : 0; at("h1w", k, 0);
+ } },
+moon: { title: "Over the bar", text: "The page is up there somewhere, right next to the ball.", go: "Take the penalty home", alt: "A penalty kick flying over the goal and all the way to the moon", still: 1900,
+ svg: `<rect width="640" height="280" fill="#14233b"/><path d="M0 230h640v50H0z" fill="#4f8a55"/><g id="k1s" fill="#e8eef6"></g><g id="k1m"><circle r="40" fill="#f2d98b"/><circle cx="-14" cy="-14" r="7" fill="#d9c078"/><circle cx="16" cy="8" r="9" fill="#d9c078"/><circle cx="-10" cy="16" r="5" fill="#d9c078"/><g id="k1f"></g></g><path id="k1n" stroke="#77808f" stroke-width="1.8" fill="none"/><path d="M420 238V142H606V238" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/>${MAN("k1k", "#e58a7b")}${MAN("k1p", "#e8eef6")}<g id="k1b"><circle r="11" fill="#fff" stroke="#14233b" stroke-width="2"/><path d="M0 -5l5 3.600 -2 5.800h-6l-2 -5.800z" fill="#14233b"/></g><path id="k1t" stroke="#fff" stroke-width="2.500" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".7"/>`,
+ draw(t) {
+  const c = t % 7200, run = ease(c / 700), kick = ease((c - 640) / 140), sad = ease((c - 2300) / 300) * (1 - ease((c - 6700) / 300)), x = 96 + 58 * run, g = 250, leg = c < 640 ? Math.sin(t / 70) * 20 : 0; const back = ease((c - 1100) / 300), kf = [x + 14 - 30 * ease((c - 450) / 190) + 58 * kick - 34 * back, g - 26 * kick * (1 - back)], sh = [x + 4 - 8 * kick * (1 - back), 143];
+  man("k1p", [x, 190], sh, [x - 8 - leg, g], c < 450 ? [x + 12 + leg, g] : kf, sad ? [sh[0] - 12, sh[1] - 28] : [sh[0] - 22, sh[1] + 20 + leg * .5], sad ? [sh[0] + 14, sh[1] - 28] : [sh[0] + 24, sh[1] + 16 - leg * .5]);
+  const P = u => [186 + 170 * u + 58 * u * u, 238 - 290 * u + 78 * u * u]; let u = (c - 740) / 1250; const m = [390, 52]; let b; if (u < 0) b = [186, 238]; else if (u < 1) b = P(u); else b = [m[0] + 24, m[1] - 26]; at("k1b", b[0], b[1], t / 2 * (u > 0 && u < 1 ? 1 : 0), u > 0 ? F(Math.max(.62, 1 - .38 * u)) : 1);
+  let d = ""; if (u > 0 && c < 6700) for (let i = 0; i <= 14; i++) { const q = P(Math.min(u, 1) * i / 14); d += (i ? "L" : "M") + F(q[0]) + " " + F(q[1]); } $("k1t").setAttribute("d", d);
+  const hit = u > 1 ? Math.exp(-(u - 1) * 5) * Math.sin((u - 1) * 40) * 6 : 0; at("k1m", 390 + hit, 48 + hit * .5); $("k1f").innerHTML = u > 1 ? `<path d="M-13 -3l6 3M13 -3l-6 3M-6 14q6 -6 12 0" stroke="#14233b" stroke-width="3" fill="none" stroke-linecap="round"/>` : `<path d="M-10 -1v3M10 -1v3M-6 11q6 5 12 0" stroke="#14233b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const dv = ease((c - 800) / 350) * (1 - ease((c - 6700) / 300)); man("k1k", [514 + 20 * dv, 190 + 14 * dv], [514 + 46 * dv, 144 + 32 * dv], [502, g], [526, g], [496 + 92 * dv, 140 + 12 * dv], [534 + 58 * dv, 142 + 26 * dv]);
+  let n = ""; for (let i = 1; i < 11; i++) n += `M${420 + i * 17} 142V238`; for (let i = 1; i < 6; i++) n += `M420 ${142 + i * 16}H606`; $("k1n").setAttribute("d", n); $("k1s").innerHTML = Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 97) % 640}" cy="${(i * 53) % 200 + 6}" r="${F(1 + .9 * Math.abs(Math.sin(t / 700 + i)))}"/>`).join("");
+ } },
+judges: { title: "The judges have decided", text: "A difficult page with a bad landing.", go: "Take a bow and go home", alt: "Three judges holding up the scores 4, 0 and 4 after a snail lands badly", still: 4300,
+ svg: `<path d="M0 238h640v42H0z" fill="var(--water)"/><g fill="var(--water)" opacity=".8">${Array.from({ length: 18 }, (_, i) => `<circle cx="${10 + i * 37}" cy="${20 + i % 2 * 13}" r="12"/>`).join("")}</g><path d="M60 226H292V240H60z" fill="#5fcbd8" stroke="var(--ink)" stroke-width="3"/><path id="l1p" stroke="#f2d98b" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/><g id="l1s">${SNAIL("l1")}</g><g id="l1d" fill="var(--soft)"></g>
+  ${[392, 474, 556].map((x, i) => `<circle cx="${x}" cy="152" r="14" fill="var(--ink)"/><path d="M${x - 20} 196V184Q${x - 18} 170 ${x} 170T${x + 20} 184V196z" fill="${["#c2453f", "#0b7c8c", "#7a55c7"][i]}"/>${[`<path d="M${x - 12} 141Q${x} 128 ${x + 12} 141" stroke="var(--soft)" stroke-width="6" fill="none" stroke-linecap="round"/>`, `<path d="M${x - 9} 152h7M${x + 2} 152h7M${x - 2} 152h4" stroke="var(--bg)" stroke-width="3"/>`, `<path d="M${x - 13} 148Q${x - 18} 132 ${x} 134Q${x + 18} 132 ${x + 13} 148" stroke="#e8b04a" stroke-width="6" fill="none" stroke-linecap="round"/>`][i]}`).join("")}
+  <path d="M348 194H600V240H348z" fill="var(--ink)"/><path d="M348 206H600" stroke="var(--accent)" stroke-width="4"/><text x="474" y="229" ${T} font-size="15" letter-spacing="4" fill="var(--bg)">JUDGES</text>${[0, 1, 2].map(i => `<g id="l1c${i}"><path d="M0 34V60" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><rect x="-25" y="-30" width="50" height="64" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="3.500"/><text y="18" ${T} font-size="44" fill="#c2453f">${"404"[i]}</text></g>`).join("")}`,
+ draw(t) {
+  const c = t % 7600, u = Math.min(1, Math.max(0, (c - 400) / 1500)), land = c > 1900, x = 84 + 130 * u, y = 226 - 4 * 128 * u * (1 - u), flop = land ? Math.exp(-(c - 1900) / 260) * Math.sin((c - 1900) / 60) * 14 : 0, tipped = land ? ease((c - 1950) / 250) * (1 - ease((c - 7000) / 350)) : 0;
+  const rot = land ? 1080 + 172 * tipped + flop : -1080 * 0 + 1080 * u; $("l1s").setAttribute("transform", `translate(${F(x)} ${F(y - 24 - (tipped > .5 ? 4 : 0))}) rotate(${F(rot)}) translate(0 24)`); let d = ""; for (let i = 0; i <= 16; i++) { const q = u * i / 16; d += (i ? "L" : "M") + F(84 + 130 * q) + " " + F(200 - 4 * 128 * q * (1 - q)); } $("l1p").setAttribute("d", c < 3000 ? d : "");
+  $("l1d").innerHTML = land && c < 2700 ? [0, 1, 2, 3, 4, 5].map(i => { const v = (c - 1900) / 800; return `<circle opacity="${F(.6 * (1 - v))}" cx="${F(214 + (i - 2.5) * 34 * (.4 + v))}" cy="${F(224 - 16 * v)}" r="${F(6 + 9 * v)}"/>`; }).join("") : "";
+  [392, 474, 556].forEach((jx, i) => { const k = (c - 2900 - i * 480) / 1000, up = k < 0 ? 0 : (1 - Math.exp(-5 * k) * Math.cos(11 * k)) * (1 - ease((c - 6900) / 300)); at("l1c" + i, jx, 216 - 122 * up, 2.500 * Math.sin(t / 340 + i) * up); $("l1c" + i).setAttribute("opacity", up > .06 ? 1 : 0); });
+ } },
+legend: { title: "You found the legendary page", text: "Only about 1 in 100 clicks ends here. You clearly do not give up, so we should talk.", go: "Go home as a legend", alt: "A golden snail with a crown carrying a cheering runner, surrounded by a rower, a cook, a dancer and a sailor", still: 1600,
+ svg: (() => {
+  const g = "#f2d98b", d = "#b8892f", w = "#e8eef6", fan = (x, hat) => `<g id="z${x}"><path d="M${x} 232l-7 14v20M${x} 232l7 14v20M${x} 232v-30" stroke="${w}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="za${x}" stroke="${w}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="190" r="8.5" fill="${w}"/>${hat}</g>`;
+  return `<rect width="640" height="280" fill="#1d1238"/><g id="zray" fill="${g}"></g><circle cx="320" cy="150" r="118" fill="${g}" opacity=".16"/><g id="zstar" fill="${g}"></g><path d="M0 262h640v18H0z" fill="#3a2566"/>` +
+   fan(70, `<path d="M61 188q9 -4 18 0" stroke="#5fcbd8" stroke-width="4" fill="none"/>`) + fan(130, `<path d="M122 182v-7a7 7 0 0 1 2 -13a9 9 0 0 1 13 0a7 7 0 0 1 2 13v7z" fill="#fff"/>`) + fan(510, `<path d="M497 183h26M503 181v-8h14v8" stroke="#5fcbd8" stroke-width="4" fill="#5fcbd8" stroke-linecap="round"/>`) + fan(570, `<path d="M561 187a9 9 0 0 1 18 0zM577 186h8" fill="#5fcbd8" stroke="#5fcbd8" stroke-width="3" stroke-linecap="round"/>`) +
+   `<g id="zsn"><path d="M-104 0Q-50 -20 40 -18Q66 -22 70 -54Q74 -78 98 -74Q122 -70 116 -38Q112 0 76 0z" fill="${g}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/><path d="M92 -72l-8 -28M108 -70l10 -26" stroke="${g}" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="-102" r="7" fill="${g}"/><circle cx="119" cy="-98" r="7" fill="${g}"/><circle cx="86" cy="-103" r="3" fill="#1d1238"/><circle cx="121" cy="-99" r="3" fill="#1d1238"/><path d="M97 -46q8 7 15 -1" stroke="${d}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M84 -78l-3 -20 10 8 8 -13 7 14 11 -7 -4 21z" fill="#b79bea" stroke="#1d1238" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="-10" cy="-62" r="56" fill="${g}" stroke="${d}" stroke-width="5"/><circle cx="-10" cy="-62" r="43" fill="none" stroke="${d}" stroke-width="3" opacity=".6"/><rect x="-52" y="-82" width="84" height="42" rx="6" fill="#1d1238"/><text x="-10" y="-51" ${T} font-size="31" fill="${g}">404</text>
+    <path d="M-12 -122L10 -108L14 -92M-12 -122L-30 -106L-34 -90M-12 -122L-10 -160" stroke="${w}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="zarm" stroke="${w}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-10" cy="-177" r="12" fill="${w}"/><path d="M-22 -180Q-10 -184 2 -180M-22 -180l-12 -3M-22 -180l-11 5" stroke="#5fcbd8" stroke-width="4" fill="none" stroke-linecap="round"/></g><g id="zc"></g>`; })(),
+ draw(t) {
+  $("zray").innerHTML = Array.from({ length: 12 }, (_, i) => { const a = t / 5200 + i * Math.PI / 6, p = k => `${F(320 + 460 * Math.cos(a + k))} ${F(150 + 460 * Math.sin(a + k))}`; return `<path opacity=".2" d="M320 150L${p(-.11)}L${p(.11)}z"/>`; }).join("");
+  $("zstar").innerHTML = Array.from({ length: 18 }, (_, i) => { const s = Math.max(0, Math.sin(t / 420 + i * 1.7)) * (4 + i % 3 * 2), x = (i * 137.5 + 40) % 620 + 10, y = (i * 61.8) % 170 + 14; return `<path d="M${F(x)} ${F(y - s * 1.6)}l${F(s * .4)} ${F(s * 1.2)} ${F(s * 1.2)} ${F(s * .4)} ${F(-s * 1.2)} ${F(s * .4)} ${F(-s * .4)} ${F(s * 1.2)} ${F(-s * .4)} ${F(-s * 1.2)} ${F(-s * 1.2)} ${F(-s * .4)} ${F(s * 1.2)} ${F(-s * .4)}z"/>`; }).join("");
+  const pop = 1 - Math.exp(-t / 260) * Math.cos(t / 130); at("zsn", 316, 262 - 3 * Math.abs(Math.sin(t / 300)), 1.6 * Math.sin(t / 420), F(Math.max(.02, pop) * .98));
+  const h = 5 * Math.sin(t / 160); $("zarm").setAttribute("d", `M-10 -156L-30 -168L${F(-34 + h)} -192M-10 -156L12 -168L${F(16 + h)} -192`);
+  [70, 130, 510, 570].forEach((x, i) => { const j = 11 * Math.max(0, Math.sin(t / 170 + i * 1.4)), k = 3 * Math.sin(t / 110 + i); $("z" + x).setAttribute("transform", `translate(0 ${F(-j)})`); $("za" + x).setAttribute("d", `M${x} 205L${x - 13} 197L${F(x - 16 + k)} 180M${x} 205L${x + 13} 197L${F(x + 16 + k)} 180`); });
+  $("zc").innerHTML = Array.from({ length: 36 }, (_, i) => `<rect x="-3" y="-5" width="6" height="10" rx="1.5" fill="${["#f2d98b", "#b79bea", "#5fcbd8", "#e8eef6"][i % 4]}" transform="translate(${F((i * 83.7) % 640 + 12 * Math.sin(t / 480 + i))} ${F((i * 47 + t * (.06 + i % 4 * .014)) % 290 - 10)}) rotate(${F(t / 6 + i * 40)})"/>`).join("");
+ } }
 };
-let current;
-function show(name) {
-  current = name;
-  for (const key in scenes) $(key).toggleAttribute("hidden", key !== name);
-  const s = scenes[name];
+
+// ---------- Which scenes can show up, and when ----------
+// How likely each page is, in percent. "season" is one page that changes over the year, see season().
+const rarity = {
+  Seasonal:  { scenes: ["season"], chance: 25 },
+  Common:    { scenes: ["row", "cook", "tango"], chance: 15 },
+  Rare:      { scenes: ["hoop", "sail", "math", "piano", "facts", "dream", "gym"], chance: 3 },
+  Epic:      { scenes: ["chute", "genie", "podium", "pizza"], chance: 2 },
+  Legendary: { scenes: ["legend"], chance: 1 },
+};
+const order = Object.values(rarity).flatMap(r => r.scenes);   // most likely first, legendary last, so the numbers follow the rarity
+const number = Object.fromEntries(order.map((n, i) => [n, i + 1])), total = order.length;
+const keyOf = name => order.includes(name) ? name : "season";        // all seasonal scenes share one number
+const rarityOf = name => Object.keys(rarity).find(k => rarity[k].scenes.includes(keyOf(name)));
+function easterSunday(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+}
+// Sports events: [scene, first day, last day]. Add new lines here for later years.
+const events = [
+  ["handball", "2027-01-13", "2027-01-31"],   // World Championship in Germany
+  ["bowl",     "2027-02-10", "2027-02-15"],   // Super Bowl on 14 February
+  ["review",   "2027-06-24", "2027-07-25"],   // Women's football World Cup in Brazil
+  ["tour",     "2027-07-02", "2027-07-25"],   // Tour de France
+  ["lane",     "2027-08-23", "2027-08-29"],   // World Rowing Championships in Lucerne
+  ["block",    "2027-08-27", "2027-09-12"],   // Basketball World Cup in Qatar
+  ["handball", "2028-01-13", "2028-01-30"],   // European Championship
+  ["bowl",     "2028-02-09", "2028-02-14"],   // Super Bowl on 13 February
+  ["moon",     "2028-06-09", "2028-07-09"],   // Football European Championship
+  ["tour",     "2028-07-01", "2028-07-21"],   // Tour de France, dates are a guess
+  ["judges",   "2028-07-14", "2028-07-30"],   // Olympic Games in Los Angeles
+  ["handball", "2028-11-30", "2028-12-17"],   // Women's European Championship
+];
+function seasons(now) {                              // all seasonal scenes that fit today, holidays and events first
+  const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate(), e = easterSunday(y), day = Date.UTC(y, m - 1, d);
+  const list = events.filter(([, a, b]) => day >= Date.parse(a) && day <= Date.parse(b)).map(([n]) => n);
+  const fromEaster = Math.round((day - Date.UTC(y, e.getMonth(), e.getDate())) / 864e5);
+  if (m === 12 && d >= 29 || m === 1 && d <= 6) return ["nye"];             // 29 December to 6 January
+  if (m === 4 && d === 1) return ["april"];                                  // 1 April
+  if (m === 2 && d >= 8 && d <= 14) list.push("love");                       // week before Valentine's Day
+  if (fromEaster >= -7 && fromEaster <= 1) list.push("easter");              // Palm Sunday to Easter Monday
+  if (m === 10 && d >= 24) list.push("ghost");                               // 24 to 31 October
+  const third = 21 - (new Date(y, 8, 1).getDay() + 6) % 7;                   // third Sunday in September
+  if (m === 9 && d >= third - 6 && d <= third + 1) list.push("wall");        // around the marathon in Karlsruhe
+  if (m === 12) list.push("xmas");
+  if (!list.length || list.length === 1 && events.some(([n]) => n === list[0]) && m !== 12) list.push(["snow", "snow", "bloom", "bloom", "bloom", "beach", "beach", "beach", "leaves", "leaves", "leaves", "xmas"][m - 1]);
+  return [...new Set(list)];
+}
+function season(now) {                               // one of them, unseen ones first
+  const list = seasons(now), fresh = list.filter(n => !store.seasons.includes(n)), pool = fresh.length ? fresh : list;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+let current, start = 0, store = {  last: null, clicks: 0, facts: [], seasons: [] };
+try { store = Object.assign(store, JSON.parse(localStorage.getItem("pages404"))); } catch (e) {}
+if (!store.pages) {                                    // older visits stored numbers, now it is names
+  const old = { 1: "row", 2: "cook", 3: "legend", 4: "tango", 6: "sail", 7: "math", 10: "relay", 12: "podium", 13: "facts", 14: "pot", 15: "pizza", 16: "burnt", ...(store.v === 2 && { 5: "hoop", 9: "chute", 11: "genie" }) };
+  store.pages = (store.found || []).map(n => old[n]).filter(Boolean);
+}
+delete store.found; store.pages = store.pages.filter(n => order.includes(n));
+function odds() {                                     // list of [scene, chance in percent] for today
+  return Object.values(rarity).flatMap(r => r.scenes.map(n => [n === "season" ? season(new Date()) : n, r.chance]));
+}
+function roll() {
+  const list = odds(), last = current || store.last; let name;
+  do { let x = Math.random() * list.reduce((a, [, p]) => a + p, 0); name = list.find(([, p]) => (x -= p) < 0)?.[0]; } while (!name || name === last);
+  return name;                                        // pure chance, only never the same scene twice in a row
+}
+const facts = [
+  "A white T-shirt has a sun protection factor of only about 5 to 7. When it is wet, it is about 3.",
+  "111,111,111 × 111,111,111 is 12,345,678,987,654,321.",
+  "Forty is the only number whose letters are in alphabetical order in English.",
+  "Four is the only number in English that has as many letters as its value.",
+  "You can count from 0 to 999 in English without the letter A, as long as you leave out the word “and”.",
+  "Six weeks are exactly 10 × 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 seconds.",
+  "A million seconds are about 12 days. A billion seconds are almost 32 years.",
+  "In a group of 23 people, the chance that two share a birthday is already above 50 %.",
+  "There are more ways to shuffle a deck of 52 cards than there are atoms on Earth.",
+  "If you could fold a sheet of paper 42 times, it would reach the Moon.",
+  "Starting at decimal place 762, pi has six nines in a row.",
+  "A pizza with radius z and height a has the volume pi · z · z · a.",
+  "Every year has at least one Friday the 13th.",
+  "4 April, 6 June, 8 August, 10 October and 12 December always fall on the same day of the week.",
+  "A year has roughly pi times 10 million seconds. That is pure coincidence.",
+  "Wombats produce cube-shaped poop.",
+  "An octopus has three hearts and blue blood.",
+  "For a botanist, a banana is a berry. A strawberry is not.",
+  "A group of flamingos is called a flamboyance.",
+  "Sea otters sometimes hold paws while they sleep, so they do not drift apart.",
+  "A garden snail has thousands of tiny teeth.",
+  "At top speed, a garden snail would need more than two weeks for a half marathon. Without breaks.",
+  "Under their white fur, polar bears have black skin.",
+  "Butterflies can taste with their feet.",
+  "The national animal of Scotland is the unicorn.",
+  "A giraffe has seven neck vertebrae. So do you.",
+  "Koalas have fingerprints that look a lot like human ones.",
+  "Sharks are older than trees.",
+  "Goats have rectangular pupils.",
+  "Crows can remember human faces. Be nice to crows.",
+  "A day on Venus is longer than a year on Venus.",
+  "Saturn is less dense than water. It would float, if you had a big enough bathtub.",
+  "Since its discovery in 1846, Neptune has gone around the Sun only once.",
+  "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+  "The University of Oxford is older than the Aztec Empire.",
+  "Nintendo was founded in 1889. It made playing cards.",
+  "The shortest war in history took place in 1896 between Britain and Zanzibar. It lasted less than an hour.",
+  "The dot on the letter i is called a tittle.",
+  "The # sign is also called an octothorpe.",
+  "In summer, the Eiffel Tower grows by up to 15 centimetres.",
+  "The first webcam filmed a coffee pot, so nobody had to walk to an empty one.",
+  "In 1947, engineers found a real moth in a computer and taped it into the logbook as a bug.",
+  "You can type the word “typewriter” using only the top row of letters on an English keyboard.",
+  "Karl Drais, who invented the forerunner of the bicycle, was born in Karlsruhe.",
+  "The first internet email in Germany arrived in Karlsruhe on 3 August 1984 at 10:14 am.",
+  "Estonia has more than 2,000 islands.",
+  "There is an official joke error code 418. It means “I'm a teapot”.",
+  "Many people say error 404 is named after a room at CERN. That is a myth.",
+  "In a race, rowers cross the finish line backwards.",
+  "You cannot hum while you hold your nose shut. You just tried it, right?"
+];
+let factNow = -1, back = store.clicks > 0;
+function newFact() {                                  // unseen facts first, then any but the current one
+  const open = facts.map((_, i) => i).filter(i => i !== factNow && !store.facts.includes(i)), pool = open.length ? open : facts.map((_, i) => i).filter(i => i !== factNow);
+  factNow = pool[Math.floor(Math.random() * pool.length)];
+  if (!store.facts.includes(factNow)) store.facts.push(factNow);
+  try { localStorage.setItem("pages404", JSON.stringify(store)); } catch (e) {}
+  $("fact").textContent = facts[factNow];
+  $("factno").textContent = store.facts.length === facts.length ? `Useless fact no. ${factNow + 1}. You now know all ${facts.length}. Sorry about that.` : `Useless fact no. ${factNow + 1}. You know ${store.facts.length} of ${facts.length}.`;
+}
+function show(name, counts = true) {
+  current = name; const s = scenes[name], key = keyOf(name), n = number[key], kind = rarityOf(name), seasonal = key === "season", isNew = !store.pages.includes(key) || seasonal && !store.seasons.includes(name);
+  if (counts) {
+    store.clicks++; store.last = name; if (!store.pages.includes(key)) store.pages.push(key); if (seasonal && isNew) store.seasons.push(name); if (name === "legend" && !store.legendAt) store.legendAt = store.clicks;
+    try { localStorage.setItem("pages404", JSON.stringify(store)); } catch (e) {}
+  }
+  document.body.className = kind.toLowerCase();
+  $("scene").innerHTML = s.svg; if (s.init) s.init();
   $("title").textContent = s.title; $("text").textContent = s.text; $("go").textContent = s.go; $("scene").setAttribute("aria-label", s.alt);
-  s.draw(s.still);
-  try { localStorage.setItem("last404", name); } catch (e) {}
+  const p = rarity[kind].chance;
+  $("badge").textContent = `${kind} · ${p} %`; $("fresh").hidden = !(counts && isNew);
+  $("tell").hidden = name !== "legend"; $("nomail").hidden = true; $("text").hidden = name === "facts"; $("factbox").hidden = $("more").hidden = name !== "facts"; if (name === "facts") newFact();
+  const have = store.pages.length, left = total - have;
+  $("count").textContent = (back ? "Welcome back. " : "") + `Page ${n} of ${total}. ` + (seasonal ? "This one changes with the season. " : "") + (!left ? `You found all ${total} in ${store.clicks} clicks. Respect.` : left === 1 ? `Only number ${number[order.find(k => !store.pages.includes(k))]} is missing.` : `You have found ${have} so far.`);
+  $("dots").innerHTML = Array.from({ length: total }, (_, i) => { const on = store.pages.includes(order[i]), k = rarityOf(order[i]).toLowerCase(); const cls = `${on ? "on " : ""}${on || k === "legendary" ? k : ""}${i + 1 === n ? " here" : ""}`; return on ? `<li class="${cls}"><button type="button" data-n="${i + 1}" aria-label="Show page ${i + 1} again">${i + 1}</button></li>` : `<li class="${cls}">${k !== "legendary" ? i + 1 : "?"}</li>`; }).join("");
+  back = false;
+  start = performance.now(); s.draw(moving ? 0 : s.still);
 }
-function another() {                                 // random, but never the same one twice in a row
-  let last = current;
-  try { last = last || localStorage.getItem("last404"); } catch (e) {}
-  const rest = Object.keys(scenes).filter(n => n !== last);
-  show(rest[Math.floor(Math.random() * rest.length)]);
+const another = () => show(roll());
+const moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wanted = () => { const w = location.hash.slice(1).toLowerCase(); return Object.hasOwn(scenes, w) && w; };   // /test#ghost shows one scene without counting it
+wanted() ? show(wanted(), false) : another();
+addEventListener("hashchange", () => wanted() && show(wanted(), false));
+const address = ["moc.liamg", "ffoheincnaj"].map(p => [...p].reverse().join("")).reverse().join(String.fromCharCode(64));   // not readable for simple bots
+function letter() {
+  const n = store.legendAt;
+  return n ? `Hi Jan,\n\nI found the legendary page after ${n} ${n === 1 ? "click" : "clicks"}. We should talk.\n\nBest,\n`
+           : "Hi Jan,\n\nI took a shortcut to the legendary page. We should talk anyway.\n\nBest,\n";
 }
-const wish = location.hash.slice(1);
-Object.hasOwn(scenes, wish) ? show(wish) : another();
+$("go").onclick = () => { if (current === "legend") try { localStorage.setItem("legend", store.legendAt || "yes"); localStorage.setItem("legendNew", "1"); } catch (e) {} };   // the home page turns gold
+$("tell").onclick = () => {
+  location.href = ["mail", "to:"].join("") + address + "?subject=" + encodeURIComponent("I found the legendary page") + "&body=" + encodeURIComponent(letter().replace(/\n/g, "\r\n"));
+  $("mailto").textContent = address; $("nomail").hidden = false;
+};
+$("dots").onclick = e => { const b = e.target.closest("button"); if (b) { const k = order[b.dataset.n - 1]; show(k === "season" ? season(new Date()) : k, false); }; };   // found pages can be opened again
+$("more").onclick = () => { newFact(); start = performance.now() - 200; };
 $("next").hidden = false; $("next").onclick = another;
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(function f(t) { scenes[current].draw(t); requestAnimationFrame(f); });
+if (moving) requestAnimationFrame(function f(t) { scenes[current].draw(Math.max(0, t - start)); requestAnimationFrame(f); });
 </script>
 </body>
 </html>
